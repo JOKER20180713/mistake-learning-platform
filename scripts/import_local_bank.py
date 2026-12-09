@@ -7,7 +7,7 @@ from server.application import create_app
 from server.db import get_db
 from server.learning_store import dumps
 
-SOURCE=Path('J:/BaiduNetdiskDownload/新建文件夹/章节练习/数学')
+SOURCE=Path('reference-input/章节练习/数学')
 def plain(raw):
     return html.unescape(bleach.clean(re.sub(r'<(?:br|/p|/div)[^>]*>','\n',str(raw or '')),tags=[],strip=True)).strip()
 
