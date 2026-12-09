@@ -236,3 +236,22 @@ def test_prior_calls_do_not_block_new_request(app,monkeypatch):
         assert len(requests)==1
         assert db.execute('SELECT COUNT(*) FROM learning_model_calls').fetchone()[0]==31
         assert tuple(db.execute('SELECT input_tokens,output_tokens FROM learning_model_calls ORDER BY id DESC LIMIT 1').fetchone())==(12,8)
+
+
+@pytest.mark.parametrize('still_invalid',[False,True])
+def test_resume_refetches_only_invalid_cached_group(app,monkeypatch,tmp_path,still_invalid):
+    from server.feedback import PROMPT_VERSION
+    photo=tmp_path/'photo.png';photo.write_bytes(picture().getvalue());calls=[]
+    good={'questions':[question(number='1')]};bad={'questions':[{'number':'2'},'error_message']}
+    checkpoint={'prompt_version':PROMPT_VERSION,'pages':{'1':{'groups':[{'number':'1','parts':[]},{'number':'2','parts':[]}],'raw':{'1':good,'2':bad}}}}
+    def model(*args,**kw):
+        calls.append(args)
+        return bad if still_invalid else {'questions':[question(number='2')]}
+    monkeypatch.setattr('server.learning_model.completion',model)
+    with app.app_context():
+        if still_invalid:
+            with pytest.raises(ValueError):generate_record({'id':'synthetic','input':json.dumps(checkpoint)},[dict(role='work',path=photo)],None)
+        else:
+            record=generate_record({'id':'synthetic','input':json.dumps(checkpoint)},[dict(role='work',path=photo)],None)
+            assert [q['number'] for q in record['questions']]==['1','2']
+    assert len(calls)==1

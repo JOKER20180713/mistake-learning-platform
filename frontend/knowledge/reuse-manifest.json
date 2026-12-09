@@ -1,0 +1,30 @@
+[
+  {
+    "source": "AI新苗学生档案/src/pages/Knowledge.vue",
+    "target": "frontend/knowledge/pages/Knowledge.vue",
+    "source_sha256": "37ec571d250dca4ee809c42bef8c85add2534577fd0a0d192f8fa61cadb60619",
+    "adapted_sha256": "1e261e9b94b2f2e49b1c500b117f65cb24953e9a886f9c7c79cf900447559954",
+    "mode": "local-api-and-review-label-adaptation"
+  },
+  {
+    "source": "AI新苗学生档案/src/components/KnowledgeTree.vue",
+    "target": "frontend/knowledge/components/KnowledgeTree.vue",
+    "source_sha256": "e660cc34a5590c5b466c0811cede2cf2f01342b33b4e22de9c9a28fbf6c32b38",
+    "adapted_sha256": "910e46c13dcf86948dfa03a27b626f30cd06da5657b973078e892929ea886def",
+    "mode": "local-api-and-review-label-adaptation"
+  },
+  {
+    "source": "AI新苗学生档案/src/components/QuestionPreview.vue",
+    "target": "frontend/knowledge/components/QuestionPreview.vue",
+    "source_sha256": "a80ba5097e0e829db438332860814397222022af855bace4a1b3096366fbd566",
+    "adapted_sha256": "245115c820920a11c1c105f7739447cbce93b96c3e9a33fff954af7c5e4b5fe8",
+    "mode": "text-copy"
+  },
+  {
+    "source": "AI新苗学生档案/src/utils/mathjax.ts",
+    "target": "frontend/knowledge/utils/mathjax.ts",
+    "source_sha256": "18611f71657e75a9e4000b475de8bc253001d4c6c6a8f9abfe787e4923f43318",
+    "adapted_sha256": "18611f71657e75a9e4000b475de8bc253001d4c6c6a8f9abfe787e4923f43318",
+    "mode": "text-copy"
+  }
+]
