@@ -1,0 +1,9 @@
+成片完整解码。开场介绍 5.20 秒，两条实跑命令后于第 15.20 秒进入教师页面。教师与学生实际操作 130.84 秒，占全片 89.6%。
+逐字字幕与配音稿一致，共 65 条中文字幕，时间顺序和边界通过核对。真实浏览器流程见 video-flow.json。
+
+Duration: 00:02:26.10, start: 0.000000, bitrate: 298 kb/s
+Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720 [SAR 1:1 DAR 16:9], 163 kb/s, 25 fps, 25 tbr, 12800 tbn (default)
+Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 128 kb/s (default)
+[Parsed_volumedetect_0 @ 0x134f05700] mean_volume: -18.5 dB
+[Parsed_volumedetect_0 @ 0x134f05700] max_volume: -1.4 dB
+frame= 3651 fps=0.0 q=-0.0 Lsize=N/A time=00:02:26.04 bitrate=N/A speed= 375x

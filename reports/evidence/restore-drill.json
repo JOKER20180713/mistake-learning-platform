@@ -1,0 +1,1 @@
+{"verified_files": 10, "excluded_deleted_files": 1, "elapsed_seconds": 0.004, "sqlite_integrity": "ok", "foreign_keys": "ok", "legacy_reader": "passed", "scope": "offline synthetic SQLite + private files; not PostgreSQL production recovery"}

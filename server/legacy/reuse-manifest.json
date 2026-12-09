@@ -202,8 +202,9 @@
   {
     "source": "学校端教师端V1/public/ai-xinmiao-logo.png",
     "target": "web/ai-xinmiao-logo.png",
-    "mode": "byte-copy",
-    "sha256": "c2602b318a4119dd4ba9b759da1c76ab9d6c80fd1e4358f7f2306aee9ecb38e4"
+    "mode": "replacement-generated",
+    "original_missing_sha256": "c2602b318a4119dd4ba9b759da1c76ab9d6c80fd1e4358f7f2306aee9ecb38e4",
+    "sha256": "f550c9376dd8ce6c7293ad091e2742eec3822a76a639d1ed972a277878497755"
   },
   {
     "source": "学校端教师端V1/src/app.js",

@@ -1,0 +1,88 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "gender_from_provider": "Male",
+  "locale": "zh-CN",
+  "voice_rate": "+8%",
+  "duration_seconds": 146.1,
+  "ui_start_seconds": 15.2,
+  "ui_duration_seconds": 130.84,
+  "chapters": [
+    {
+      "id": "01_intro",
+      "title": "一张作答，怎样变成可复核的错题？",
+      "start_seconds": 0.0,
+      "duration_seconds": 5.2,
+      "spoken_text": "用一张作答原图，走一遍新苗的错题复核流程。"
+    },
+    {
+      "id": "02_gate",
+      "title": "服务端检查",
+      "start_seconds": 5.2,
+      "duration_seconds": 4.4,
+      "spoken_text": "先运行主干检查。八项通过。"
+    },
+    {
+      "id": "03_node",
+      "title": "前端检查",
+      "start_seconds": 9.6,
+      "duration_seconds": 5.6,
+      "spoken_text": "再检查前端公共组件。十二项通过，进入系统。"
+    },
+    {
+      "id": "04_login",
+      "title": "教师登录，选中学生",
+      "start_seconds": 15.2,
+      "duration_seconds": 14.12,
+      "spoken_text": "现在以教师身份登录。首页列出这位老师被授权查看的学生。点击学生卡片，进入个人档案。这里能看到已有学习材料，也可以为这位学生上传新的作答。"
+    },
+    {
+      "id": "05_upload",
+      "title": "上传本次练习的原图",
+      "start_seconds": 29.32,
+      "duration_seconds": 15.36,
+      "spoken_text": "点击为该学生上传材料，填写标题，选择这张加法练习。原图上的题目是一加一，学生写的是三。这里保留学生实际交来的答案。核对标题和文件名后，提交照片。"
+    },
+    {
+      "id": "06_receipt",
+      "title": "确认原图保存，找到本次材料",
+      "start_seconds": 44.68,
+      "duration_seconds": 14.04,
+      "spoken_text": "页面提示照片已保存。本次没有连接在线模型，所以不会出现自动生成的批改报告。回到学习材料列表，找到刚上传的加法练习，点击识别与审核。"
+    },
+    {
+      "id": "07_content",
+      "title": "对照原图，确认题干和原答",
+      "start_seconds": 58.72,
+      "duration_seconds": 18.92,
+      "spoken_text": "左侧保留作答原图，右侧可以手工补题。先录入题干，计算一加一，再把学生写的三填进学生原答。原答照原图保留，老师的判断在下一步填写。点击确认识别内容，页面提示可以进行图谱评价。"
+    },
+    {
+      "id": "08_review",
+      "title": "写下判错证据与订正建议",
+      "start_seconds": 77.64,
+      "duration_seconds": 20.08,
+      "spoken_text": "切到图谱评价与复核，把这道题标记为错误。先勾选相关知识点整数加法，再注明这次错误就发生在这个知识点。判断理由写一加一等于二，原答证据保留三。最后给出订正建议，用两个实物重新数一遍。保存人工结论。"
+    },
+    {
+      "id": "09_graph",
+      "title": "在知识图谱定位这道错题",
+      "start_seconds": 97.72,
+      "duration_seconds": 15.96,
+      "spoken_text": "老师打开知识图谱与错题，找到整数加法。记录标出了错误和已人工复核。展开这一行，可以从知识点回到对应的作答原图和复核历史，知道这条记录究竟来自哪一次练习。"
+    },
+    {
+      "id": "10_student",
+      "title": "学生登录，回看自己的复核记录",
+      "start_seconds": 113.68,
+      "duration_seconds": 17.56,
+      "spoken_text": "最后换成学生账号。登录后进入我的档案，再打开知识图谱与错题。学生能在自己的整数加法记录下找到刚才那道题。展开记录，打开原图和人工复核历史，核对自己的作答与老师保存的结论。"
+    },
+    {
+      "id": "11_history",
+      "title": "回到原图，读出当时的复核意见",
+      "start_seconds": 131.24,
+      "duration_seconds": 14.8,
+      "spoken_text": "打开审核与订正历史，选中人工复核这一次。学生原来写的是三，老师给出的结论是错误，建议用两个实物重新数一遍。从原图到这一条订正建议，整条记录都能找回来。"
+    }
+  ]
+}

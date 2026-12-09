@@ -1,0 +1,37 @@
+干净 git archive，Python 3.12，npm ci --offline --ignore-scripts 使用本机缓存。随后 npm run build、setup_local_assets、两条报告命令与浏览器验收。
+Built student workspace and reused Vue knowledge page.
+Local MathJax assets ready.
+python -X utf8 -m pytest tests/test_high_risk.py -q --tb=short
+........                                                                 [100%]
+8 passed in 2.97s
+✔ formula without recorded display size keeps its natural size (1.199ms)
+✔ ordinary image uses two thirds only without a recorded display size (0.184666ms)
+✔ asset path identifies formula when images_index metadata is missing (1.026042ms)
+✔ preserves JSON answer TeX commands while decoding legacy prose line breaks (1.018ms)
+✔ keeps JSON answer inequalities as text rather than HTML tags (0.253583ms)
+✔ preserves cases row breaks before variables in JSON worked solutions (0.066791ms)
+✔ strips source question numbers when a shared block supplies new numbering (0.362459ms)
+✔ keeps mathematical and sub-question prefixes intact (0.057875ms)
+✔ moves parent image options before the next compound sub-question (1.905833ms)
+✔ places options before a physics sub-question number wrapper (0.217708ms)
+✔ keeps ordinary choice-question options in the regular option block (0.083375ms)
+✔ does not relocate options that belong to the final sub-question (0.100708ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38.10175
+{
+  "login": true,
+  "upload": true,
+  "offline_error_visible": true,
+  "manual_confirmation": true,
+  "manual_review": true,
+  "knowledge_projection": true,
+  "cross_student_404": true,
+  "anonymous_401": true,
+  "javascript_errors": []
+}

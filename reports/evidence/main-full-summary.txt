@@ -1,0 +1,7 @@
+基线提交 9e553c7501aede3a3a09ef2e7603538d1603b6b3
+执行 make check-full。第一次结果 3 failed, 77 passed, 99 errors。数据库初始化读取 web/ai-xinmiao-logo.png 时出现 FileNotFoundError。该资源在基线树中缺失。另有两项门户 PDF 用例失败，实际渲染依赖 Chromium。
+交付版的完整真实输出见 local-full.txt。
+
+实际终端摘录
+E   FileNotFoundError: [Errno 2] No such file or directory: './web/ai-xinmiao-logo.png'
+3 failed, 77 passed, 5 warnings, 99 errors in 27.72s

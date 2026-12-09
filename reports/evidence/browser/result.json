@@ -1,0 +1,11 @@
+{
+  "login": true,
+  "upload": true,
+  "offline_error_visible": true,
+  "manual_confirmation": true,
+  "manual_review": true,
+  "knowledge_projection": true,
+  "cross_student_404": true,
+  "anonymous_401": true,
+  "javascript_errors": []
+}

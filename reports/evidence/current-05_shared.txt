@@ -1,0 +1,20 @@
+✔ formula without recorded display size keeps its natural size (0.926ms)
+✔ ordinary image uses two thirds only without a recorded display size (0.322833ms)
+✔ asset path identifies formula when images_index metadata is missing (1.263125ms)
+✔ preserves JSON answer TeX commands while decoding legacy prose line breaks (1.033958ms)
+✔ keeps JSON answer inequalities as text rather than HTML tags (0.209917ms)
+✔ preserves cases row breaks before variables in JSON worked solutions (0.082041ms)
+✔ strips source question numbers when a shared block supplies new numbering (0.437458ms)
+✔ keeps mathematical and sub-question prefixes intact (0.087375ms)
+✔ moves parent image options before the next compound sub-question (2.092791ms)
+✔ places options before a physics sub-question number wrapper (0.278375ms)
+✔ keeps ordinary choice-question options in the regular option block (0.085333ms)
+✔ does not relocate options that belong to the final sub-question (0.241375ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45.708416
