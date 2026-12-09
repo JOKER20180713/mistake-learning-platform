@@ -1,0 +1,5 @@
+python -X utf8 scripts/check.py risk
++ C:\Users\joker\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -m pytest tests/test_high_risk.py -q --tb=short
+........                                                                 [100%]
+8 passed in 22.27s
+PASS check risk
