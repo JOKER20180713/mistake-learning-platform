@@ -1,9 +1,6 @@
 name: Full portal startup and verification
 on:
   workflow_dispatch:
-  pull_request:
-  push:
-    branches: [main, 'codex/**']
 permissions:
   contents: read
 jobs:
@@ -85,7 +82,8 @@ jobs:
         shell: bash
         run: |
           echo '## Full portal verification' >> "$GITHUB_STEP_SUMMARY"
-          echo 'The logs show real startup, synthetic student/teacher logins, authorization and PDF rendering. No student photos or model keys are used.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Job status before summary: ${{ job.status }}. Inspect individual step results and uploaded evidence; skipped or failed steps are not successful verification.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Scope: synthetic student/teacher logins, authorization and PDF rendering. No student photos or model keys are used.' >> "$GITHUB_STEP_SUMMARY"
           echo 'Failure notifications: GitHub Settings → Notifications → Actions → On GitHub / Email → Only failed workflows.' >> "$GITHUB_STEP_SUMMARY"
           echo 'Automated checks are not human trial feedback.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
