@@ -1,0 +1,38 @@
+name: 真人试用反馈
+description: 由实际试用者填写；请勿上传学生照片、账号密码或其他个人信息。
+title: "[试用反馈] "
+labels: []
+body:
+  - type: input
+    id: alias
+    attributes:
+      label: 试用者化名与角色
+      placeholder: 用户A，学生或教师
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 试用时间、版本或Actions运行链接
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 实际操作步骤
+      description: 写出你实际完成的操作，不必填写没有操作过的流程。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期、实际结果及影响
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 来源确认
+      options:
+        - label: 我确实操作过上述步骤；该反馈不是自动化脚本或AI代填的使用体验。
+          required: true

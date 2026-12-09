@@ -18,6 +18,7 @@ backups/
 logs/
 # Dependencies, builds and scratch files
 node_modules/
+web/mathjax/
 .venv/
 __pycache__/
 .pytest_cache/
@@ -30,3 +31,5 @@ tmp/
 Thumbs.db
 .idea/
 .vscode/
+# Original local migration copy can include private configuration and licensed assets.
+student-reference/
