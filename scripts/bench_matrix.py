@@ -52,6 +52,8 @@ def main():
      results.append(result);print(json.dumps(result),flush=True)
   finally:server.close();thread.join(5);app.extensions['monitor'].close()
  out={'server':'Waitress 3.0.2 / 24 threads / HTTP keep-alive','python':sys.version.split()[0],'platform':platform.platform(),'cpu_count':os.cpu_count(),'synthetic':True,'quick':a.quick,'results':results,'saturation':'first level failing latency/zero-error target, if any; not an infinite capacity claim','passed':all(r['passed'] for r in results if r['workers']==20)}
- Path('reports/evidence/bench-matrix.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf8')
+ target=Path(__file__).resolve().parents[1]/'reports/evidence/bench-matrix.json'
+ target.parent.mkdir(parents=True,exist_ok=True)
+ target.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf8')
  return 0 if out['passed'] else 1
 if __name__=='__main__':raise SystemExit(main())
