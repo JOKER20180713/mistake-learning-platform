@@ -26,9 +26,14 @@ def record_data(sid):
         v=item_payload(r);c=v['content'];result=v['result'] if v['current_result'] else None
         if result:add(result.get('knowledge_points') or c['knowledge_points'],result['result'],v['judge_source'])
         items.append({'id':v['id'],'upload_id':v['upload_id'],'title':r['title'],'number':c['number'],'content':c,'result':result['result'] if result else 'pending_review','source':v['judge_source'] if result else None})
-    for a in db.execute('SELECT a.*,p.items FROM learning_answers a JOIN learning_practices p ON p.id=a.practice_id WHERE a.student_id=?',(sid,)):
+    for a in db.execute('SELECT a.*,p.items,p.title FROM learning_answers a JOIN learning_practices p ON p.id=a.practice_id WHERE a.student_id=?',(sid,)):
         q=next((q for q in json.loads(a['items']) if q['id']==a['item_id']),None)
-        if q:add(q['knowledge_tags'],a['result'],a['source'])
+        if q:
+            add(q.get('knowledge_tags',[]),a['result'],a['source'])
+            items.append({'id':f"practice:{a['practice_id']}:{a['item_id']}:{a['round']}",
+                          'practice_id':a['practice_id'],'title':a['title'],'number':q.get('number') or next(i+1 for i,v in enumerate(json.loads(a['items'])) if v['id']==a['item_id']),
+                          'result':a['result'],'source':a['source'],'round':a['round'],
+                          'content':{'stem':q['stem'],'student_answer':a['answer']},'history':json.loads(a['history'])})
     for k in groups.values():k['accuracy']=k['correct']/k['total'] if k['total'] else None
     return {'knowledge':sorted(groups.values(),key=lambda k:k['name']),'items':items}
 
@@ -71,7 +76,7 @@ def practice(pid):
     assigned=[r['student_id'] for r in db.execute('SELECT student_id FROM learning_assignments WHERE practice_id=?',(pid,))]
     if g.user['role']=='student':
         if g.user['student_id'] not in assigned:fail('资源不存在',404)
-    elif p['teacher_id']!=g.user['teacher_id'] or not any(can_student(s) for s in assigned):fail('资源不存在',404)
+    elif p['teacher_id']!=g.user['teacher_id'] or (p['state']!='draft' and not any(can_student(s) for s in assigned)):fail('资源不存在',404)
     return p,[s for s in assigned if can_student(s)]
 
 
@@ -80,7 +85,12 @@ def practice_detail(pid):
     for sid in sids:
         name=db.execute('SELECT name FROM student_profiles WHERE id=?',(sid,)).fetchone()['name']
         answers.extend({**dict(a),'student_name':name,'history':json.loads(a['history'])} for a in db.execute('SELECT * FROM learning_answers WHERE practice_id=? AND student_id=? ORDER BY round,item_id',(pid,sid)))
-    return {**dict(p),'items':json.loads(p['items']),'student_ids':sids,'answers':answers,'current_round':max((a['round'] for a in answers),default=1)}
+    from .practice_lifecycle import enabled
+    v=enabled(pid)
+    items=json.loads(p['items'])
+    if g.user['role']=='student':items=[{k:q[k] for k in ('id','stem','options','knowledge_tags','version') if k in q} for q in items]
+    submissions=[dict(r) for sid in sids for r in db.execute('SELECT id,student_id,round,version FROM practice_submissions WHERE practice_id=? AND student_id=?',(pid,sid))]
+    return {**dict(p),'items':items,'student_ids':sids,'answers':answers,'submissions':submissions,'lifecycle':bool(v),'version':v['version'] if v else None,'current_round':max((a['round'] for a in answers),default=1)}
 
 
 @bp.get('/api/v1/practice-sets')
@@ -90,7 +100,7 @@ def practice_list():
     db=get_db()
     if g.user['role']=='teacher':
         rows=db.execute('SELECT id,title,created_at FROM learning_practices WHERE teacher_id=? AND school_id=? ORDER BY created_at DESC,id',(g.user['teacher_id'],g.user['school_id'])).fetchall()
-        rows=[p for p in rows if any(can_student(a['student_id']) for a in db.execute('SELECT student_id FROM learning_assignments WHERE practice_id=?',(p['id'],)))]
+        rows=[p for p in rows if db.execute("SELECT 1 FROM learning_practices WHERE id=? AND state='draft'",(p['id'],)).fetchone() or any(can_student(a['student_id']) for a in db.execute('SELECT student_id FROM learning_assignments WHERE practice_id=?',(p['id'],)))]
     else:rows=db.execute('SELECT p.id,p.title,p.created_at FROM learning_practices p JOIN learning_assignments a ON a.practice_id=p.id WHERE a.student_id=? AND p.school_id=? ORDER BY p.created_at DESC,p.id',(g.user['student_id'],g.user['school_id'])).fetchall()
     return reply({'items':[dict(r) for r in rows]})
 
@@ -126,7 +136,7 @@ def download(pid):
     p,_=practice(pid)
     from .practice_pdf import render_pdf
     from io import BytesIO
-    pdf=render_pdf(p['title'],json.loads(p['items']))
+    pdf=render_pdf(p['title'],json.loads(p['items']),practice_id=pid)
     practice(pid)  # Re-check after potentially slow rendering.
     return send_file(BytesIO(pdf),mimetype='application/pdf',as_attachment=True,download_name=p['title']+'.pdf',max_age=0)
 
@@ -139,6 +149,8 @@ def valid_answer(answer,result):
 
 @bp.post('/api/v1/practice-sets/<pid>/submissions')
 def submit(pid):
+    from .practice_lifecycle import enabled,submit_round
+    if enabled(pid):return submit_round(pid)
     role('student');practice(pid);p=body({'items','reason','round'});reason=text(p.get('reason',''),2000,True);round_no=integer(p.get('round',1),1,100)
     submitted=p.get('items')
     if not isinstance(submitted,list) or not 1<=len(submitted)<=30:fail('反馈题目数量无效')

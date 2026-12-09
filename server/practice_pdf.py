@@ -1,5 +1,5 @@
 """Reuse the original practice-book renderer; block all outbound renderer requests."""
-import html,json,subprocess,shutil,threading
+import html,json,subprocess,shutil,threading,os
 from pathlib import Path
 from urllib.parse import unquote,urlsplit
 from playwright.sync_api import sync_playwright
@@ -7,17 +7,21 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 LOCK=threading.Lock()
 
-def render_pdf(title,items):
+def render_pdf(title,items,practice_id=None):
     questions=[{'stem':html.escape(html.escape(q['stem'])).replace('\n','<br/>'),'options':[html.escape(html.escape(o)) for o in q.get('options',[])]} for q in items]
     node=shutil.which('node') or 'D:/nodeis/node.exe'
-    content=subprocess.run([node,str(ROOT/'scripts/practice-html.mjs')],input=json.dumps({'title':title,'questions':questions,'mathjax_url':'https://pdf.local/mathjax/tex-chtml.js','meta_lines':['姓名：____________　日期：____________','请逐题完成，订正另保留一轮记录。']},ensure_ascii=False),capture_output=True,text=True,encoding='utf-8',check=True,timeout=15).stdout
+    meta=['姓名：____________　日期：____________','请逐题完成，订正另保留一轮记录。']
+    if practice_id:meta += ['练习编号：'+practice_id,'题目版本：'+','.join(str(q.get('version',1)) for q in items)]
+    content=subprocess.run([node,str(ROOT/'scripts/practice-html.mjs')],input=json.dumps({'title':title,'questions':questions,'mathjax_url':'https://pdf.local/mathjax/tex-chtml.js','meta_lines':meta},ensure_ascii=False),capture_output=True,text=True,encoding='utf-8',check=True,timeout=15).stdout
     return render_html_pdf(content)
 
 
 def render_html_pdf(content,footer=None):
     """Shared local-only Chromium/MathJax renderer for practices and feedback."""
     with LOCK,sync_playwright() as p:
-        browser=p.chromium.launch(executable_path='C:/Program Files/Google/Chrome/Application/chrome.exe',headless=True)
+        executable=os.environ.get('CHROMIUM_EXECUTABLE')
+        if not executable and Path('C:/Program Files/Google/Chrome/Application/chrome.exe').is_file():executable='C:/Program Files/Google/Chrome/Application/chrome.exe'
+        browser=p.chromium.launch(executable_path=executable,headless=True)
         try:
             page=browser.new_page()
             def route(r):
