@@ -7,7 +7,7 @@ SUBJECT_RE = re.compile("|".join(map(re.escape, SUBJECT_WORDS)))
 def parse_source_and_subject(src_path: str) -> tuple[str, str]:
     """
     输入示例：
-      D:\\KeyiHaocheng\\jiaxiaogoutong-flask\\xxx数学试卷\\out\\fixed.json
+      <private-source>/out/fixed.json
     返回：(来源, 学科) = ("xxx数学试卷", "数学")
     """
     # 兼容 Win 路径：优先按 Windows 规则解析；失败再按通用
