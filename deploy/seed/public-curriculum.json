@@ -1,0 +1,12 @@
+{
+  "school_org_grades": {"columns": ["id", "name", "order_num"], "rows": [[1, "高一", 1]]},
+  "curriculum_subjects": {"columns": ["id", "name", "description"], "rows": [[82, "数学", "课程验收的合成样本"]]},
+  "school_org_regions_provinces": {"columns": ["code", "name"], "rows": [["110000", "演示省级地区"]]},
+  "school_org_regions_cities": {"columns": ["code", "name", "province_code"], "rows": [["110100", "演示市", "110000"]]},
+  "school_org_regions_counties": {"columns": ["code", "name", "city_code"], "rows": [["110101", "演示区", "110100"]]},
+  "curriculum_textbooks": {"columns": ["id", "subject_id", "grade_id", "name", "edition"], "rows": [[8201, 82, 1, "合成数学教材", "课堂演示"]]},
+  "curriculum_textbook_chapters": {"columns": ["id", "book_id", "name", "order_num"], "rows": [[820101, 8201, "基础运算", 1]]},
+  "curriculum_textbook_sections": {"columns": ["id", "chapter_id", "name", "order_num"], "rows": [[82010101, 820101, "整数加法", 1]]},
+  "curriculum_knowledge_points": {"columns": ["id", "name", "subject_id", "grade_id"], "rows": [[82010001, "整数加法", 82, 1]]},
+  "curriculum_textbook_section_knowledge_points": {"columns": ["section_id", "knowledge_point_id"], "rows": [[82010101, 82010001]]}
+}

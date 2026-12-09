@@ -1,0 +1,45 @@
+{
+  "subject_id": 82,
+  "subject_name": "数学",
+  "granularity": "display_leaf",
+  "trees": [
+    {
+      "id": "book:8201",
+      "title": "合成数学教材",
+      "children": [
+        {
+          "id": "ch:820101",
+          "title": "基础运算",
+          "children": [
+            {
+              "id": "sec:82010101",
+              "title": "整数加法",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evaluation_nodes": [
+    {
+      "node_id": "sec:82010101",
+      "title": "整数加法",
+      "path": [
+        {
+          "id": "book:8201",
+          "title": "合成数学教材"
+        },
+        {
+          "id": "ch:820101",
+          "title": "基础运算"
+        },
+        {
+          "id": "sec:82010101",
+          "title": "整数加法"
+        }
+      ]
+    }
+  ],
+  "graph_version": "60835754617acdba1588d16cbb1b36d38720354b2200fbe77f2823309ecbd063"
+}
