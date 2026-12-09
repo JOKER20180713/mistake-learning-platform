@@ -1,0 +1,11 @@
+import {createRequire} from 'node:module';
+import {resolve} from 'node:path';
+const reactModules=resolve('node_modules');
+const reactRequire=createRequire(resolve(reactModules,'../package.json'));
+await reactRequire('esbuild').build({entryPoints:['frontend/workspace.jsx'],bundle:true,minify:true,outfile:'web/workspace.js',nodePaths:[reactModules],alias:{'@question-block-shared':resolve('frontend/shared')},define:{'process.env.NODE_ENV':'"production"'},loader:{'.js':'jsx'},legalComments:'eof'});
+const modules=resolve('node_modules');
+const require=createRequire(resolve(modules,'../package.json'));
+const {build}=require('vite');
+const vue=require('@vitejs/plugin-vue');
+await build({configFile:false,root:resolve('frontend/knowledge'),plugins:[vue()],resolve:{alias:{'@':resolve('frontend/knowledge'),'@question-block-shared':resolve('frontend/shared'),vue:resolve(modules,'vue/dist/vue.runtime.esm-bundler.js'),'ant-design-vue':resolve(modules,'ant-design-vue')}},build:{outDir:resolve('web'),emptyOutDir:false,cssCodeSplit:false,rollupOptions:{input:resolve('frontend/knowledge/main.ts'),output:{entryFileNames:'knowledge.js',assetFileNames:asset=>asset.name.endsWith('.css')?'knowledge.css':'[name][extname]',inlineDynamicImports:true}}}});
+console.log('Built student workspace and reused Vue knowledge page.');
