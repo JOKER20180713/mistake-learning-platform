@@ -1,0 +1,214 @@
+[
+  {
+    "source": "school-platform/app/routes/auth.py",
+    "target": "server/legacy/auth.py",
+    "mode": "function-extraction",
+    "source_sha256": "21af6eba6864a2027db166d969c060599f91d09d129cb4a3ca3d3064a734e2f4",
+    "functions": [
+      {
+        "name": "_normalize_account_key",
+        "start_line": 60,
+        "end_line": 61,
+        "sha256": "4d0e5b3be4f3b89e8e207b973c123eecda04a6081e22618359df432b409588b2"
+      },
+      {
+        "name": "_b64_to_bytes",
+        "start_line": 68,
+        "end_line": 73,
+        "sha256": "bacbc7a3ed45ea8443e7c431ca0c3be44af138614799c4c4604e4c3fbc11ec54"
+      },
+      {
+        "name": "make_password_hash",
+        "start_line": 76,
+        "end_line": 83,
+        "sha256": "214b048c54d9259f72658f64fd946452b0b4593ba63c31efa33c16da31b21ed2"
+      },
+      {
+        "name": "verify_password",
+        "start_line": 86,
+        "end_line": 130,
+        "sha256": "52b4f37de12ede98aa59869c7049d84aec9a20d7f612c20d41c4d84e8485a0e6"
+      },
+      {
+        "name": "_ensure_auth_tables",
+        "start_line": 136,
+        "end_line": 137,
+        "sha256": "57453ed632e2d480bb1c820b154256a93349eeab7252dcbeca62788cb6bbaaa2"
+      },
+      {
+        "name": "_get_student_profile",
+        "start_line": 140,
+        "end_line": 161,
+        "sha256": "5b176b464c976834f86b5bc98ad860f2cedc0ca173440053991e5ac42a1d7fce"
+      },
+      {
+        "name": "_student_public",
+        "start_line": 164,
+        "end_line": 177,
+        "sha256": "3d67c98c3c789dcf6ed9df18b14521a2233f79ac07ea91031b624f062530244d"
+      },
+      {
+        "name": "_account_public",
+        "start_line": 180,
+        "end_line": 193,
+        "sha256": "168fa9d2a116b1fb610072229329445d79d36ca5b35b84015386df3932bb7df1"
+      },
+      {
+        "name": "_find_account",
+        "start_line": 196,
+        "end_line": 210,
+        "sha256": "1ed67f6fef1c5a985238bdbf40f0536361ab545993399cfad2cdc122d267bc3d"
+      },
+      {
+        "name": "_auth_payload",
+        "start_line": 213,
+        "end_line": 223,
+        "sha256": "d3df57cc0bf190e93532c5a2e6e7b9a88f5dc4574c6fa86800911f5a7474a251"
+      },
+      {
+        "name": "login",
+        "start_line": 285,
+        "end_line": 321,
+        "sha256": "75500f675557bf3ec57005d8255fc5c1c66bdad1e6552c2c7071063d231fc508"
+      }
+    ]
+  },
+  {
+    "source": "school-platform/app/routes/authteachers.py",
+    "target": "server/legacy/authteachers.py",
+    "mode": "function-extraction",
+    "source_sha256": "0bcc191ff5519f8a36a557045071e42e9c3625dbb71a656aba63498f2aab4684",
+    "functions": [
+      {
+        "name": "_b64_to_bytes",
+        "start_line": 30,
+        "end_line": 35,
+        "sha256": "bacbc7a3ed45ea8443e7c431ca0c3be44af138614799c4c4604e4c3fbc11ec54"
+      },
+      {
+        "name": "verify_password",
+        "start_line": 38,
+        "end_line": 74,
+        "sha256": "b5efcc46c9911956b47abf6202369be5daeecd1e53035693d381d765cf9189b0"
+      },
+      {
+        "name": "make_password_hash",
+        "start_line": 77,
+        "end_line": 83,
+        "sha256": "4876dfe314c9dd4dcef328a1c7d7c26e668c5b740a23a56aa366225414dc8c2d"
+      },
+      {
+        "name": "_b64url",
+        "start_line": 86,
+        "end_line": 87,
+        "sha256": "34febcbe019360fa3193fa7655b8dbe20e127e5e5450c3d1192e7d20a08c4d8d"
+      },
+      {
+        "name": "_b64url_decode",
+        "start_line": 90,
+        "end_line": 92,
+        "sha256": "28a3a84da2ae963af1a67baca1a2963e8aa6037be41793efcb7779c3c8019185"
+      },
+      {
+        "name": "create_jwt",
+        "start_line": 95,
+        "end_line": 105,
+        "sha256": "8a4c4b12d014f75f13365717ff2914db032790fc03aecdbd139266600e510a8a"
+      },
+      {
+        "name": "decode_jwt",
+        "start_line": 108,
+        "end_line": 121,
+        "sha256": "8f74de6d2d8b2209273ae4ccdada5ca7953a10f29821634c836d809dd5a19b98"
+      },
+      {
+        "name": "_ensure_school_source_columns",
+        "start_line": 180,
+        "end_line": 192,
+        "sha256": "970dfbe73cd4972202380eb145d42055db0640d6137f4c405f4e10beb9e9c51f"
+      },
+      {
+        "name": "_make_school_bind_key",
+        "start_line": 195,
+        "end_line": 198,
+        "sha256": "28fb3a222f20460a778e691466d2ad8f3d81bad8b79acc7e09d7b2be59a02710"
+      },
+      {
+        "name": "_ensure_school_bind_keys",
+        "start_line": 201,
+        "end_line": 210,
+        "sha256": "50bb6794507f4403120e663548920b411275362227857ac1f56738399e205050"
+      },
+      {
+        "name": "_get_teacher_by_account",
+        "start_line": 128,
+        "end_line": 146,
+        "sha256": "6cebe4e68d1f68c8ca89711df8df4fa620925ce97e3ddf88f08b21ef3fa46463"
+      },
+      {
+        "name": "login",
+        "start_line": 350,
+        "end_line": 407,
+        "sha256": "9c7e7ddce3110ac2a83df39c7f9558c809377ecb0fdecd84fb7fdaea9eae1248"
+      }
+    ]
+  },
+  {
+    "source": "school-platform/app/routes/students.py",
+    "target": "server/legacy/students.py",
+    "mode": "function-extraction",
+    "source_sha256": "fa483f900e553af2071637f658ac538f9bf511fd550aa91a4f41d4c3750bccf0",
+    "functions": [
+      {
+        "name": "get_student",
+        "start_line": 7,
+        "end_line": 28,
+        "sha256": "ffb7e91690a16ef510ffbc786650fdcccefc9b090a071f462d41efe3a72d4880"
+      },
+      {
+        "name": "list_students_by_class",
+        "start_line": 30,
+        "end_line": 37,
+        "sha256": "9e732bcbd7a296ed56e3b21b5c83d73e91652f7d0ddb89053e5fba322269d15f"
+      }
+    ]
+  },
+  {
+    "source": "school-platform/app/routes/school_teacher/classes.py",
+    "target": "server/legacy/classes.py",
+    "mode": "function-extraction",
+    "source_sha256": "1b900ccf9e888912186e9f9158fad552f741d01ea6069c84514238316e7ca068",
+    "functions": [
+      {
+        "name": "_teacher_owns_class",
+        "start_line": 172,
+        "end_line": 182,
+        "sha256": "36a313c150f69fea367c58d1256d25424f435fd4ec955ff4c1b7f394fc172117"
+      }
+    ]
+  },
+  {
+    "source": "school-platform/app/db.py",
+    "target": "server/legacy/identity.sql",
+    "mode": "identity_accounts DDL extraction",
+    "source_sha256": "3cf477a087493f66e230a954b4eeddd071101d80100e4e31b3686b70bc8ab0d5"
+  },
+  {
+    "source": "学校端教师端V1/src/styles.css",
+    "target": "web/legacy.css",
+    "mode": "byte-copy",
+    "sha256": "a0cc02e526841a6c93a09ffa6ed0e7f013d03ccfe5b619503644dac2b0d3c9e8"
+  },
+  {
+    "source": "学校端教师端V1/public/ai-xinmiao-logo.png",
+    "target": "web/ai-xinmiao-logo.png",
+    "mode": "byte-copy",
+    "sha256": "c2602b318a4119dd4ba9b759da1c76ab9d6c80fd1e4358f7f2306aee9ecb38e4"
+  },
+  {
+    "source": "学校端教师端V1/src/app.js",
+    "target": "web/login-source.js",
+    "mode": "loginView unchanged extraction",
+    "sha256": "2e3f2faeb1a89104ee9aacd2c165cf0668edca159d63af7e9b8e956dfb132466"
+  }
+]
