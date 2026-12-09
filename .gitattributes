@@ -6,3 +6,6 @@
 .gitignore text eol=lf
 .editorconfig text eol=lf
 .gitattributes text eol=lf
+# Reuse manifests verify exact bytes; never normalize vendored source on checkout.
+server/legacy/** -text
+frontend/legacy/** -text
