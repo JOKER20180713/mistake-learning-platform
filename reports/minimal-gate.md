@@ -8,4 +8,4 @@
 
 安装：`python -m pip install -r requirements-gate.txt`。Linux/macOS：`make check`；Windows 可直接运行 `python -m pytest tests/test_high_risk.py -q --tb=short`。
 
-GitHub job 名为 `check`。main 应要求 PR 和此状态检查（strict=true），禁止强推和删除。CI 通过不等于分支保护已启用；必须读取 GitHub 实际设置确认。PR 保持草稿，不自动合并。
+GitHub job 名为 `check`。main 应要求 PR 和此状态检查（strict=true），禁止强推和删除。已读取确认：main protected=true，必需 check，对 everyone 执行。真实远端红绿证据见 [门禁记录](gate.md)。PR 保持草稿，不自动合并。
