@@ -1,11 +1,13 @@
-# 事务检查
+# 高风险核查：事务
 
-手段：脚本故障注入；Path.write_bytes 抛错及 SQLite trigger 使用 RAISE(ABORT)。
+手段：脚本集成测试。检查对象：tests/test_high_risk.py中4项transaction场景。方法：第二次文件写入失败、部分落盘失败、SQLite触发器ABORT、PDF登记失败注入。
 
-对象：多图上传的文件与数据库、报告 PDF 的登记与文件落盘。
+判据：上传失败后行数与文件集合不变；PDF失败无可下载地址、无孤立PDF。
 
-判据：失败上传不新增文件或记录；PDF 登记失败清理 PDF，保留已完成 AI 结果并标记 pdf_failed，不返回下载地址。
+结果：该文件全部8项包含于本轮182项完整回归及78项安全集合；本类别4项通过。两集合重叠，不相加计算。并发、事务验证使用真实临时SQLite与文件系统，模型为合成替身。
 
-命令：`python -m pytest tests/test_high_risk.py -q -k transaction`
+证据：[核心job](https://github.com/JOKER20180713/mistake-learning-platform/actions/runs/48336419832/job/148418623939)及其core-evidence-1中的check-tests.xml、security-tests.xml。本轮来源：https://github.com/JOKER20180713/mistake-learning-platform/actions/runs/48336419832（attempt 1）；PR head 622317dca2ea82c451c403ef3f5fd595f3817940；实际 checkout 合并引用 50f8a1831ed978f18bed190aa76769cb8693e290。CI 在执行前清除旧证据，仅记录本轮输出。原始结构化结果：reports/github-final-evidence.json。
 
-结果：4 项通过；修复前其中 2 项失败，发现上传孤儿文件。证据 `reports/evidence/gate-red.txt` 与 `reports/evidence/gate-green-risk.txt`。未覆盖进程强杀/断电。
+复跑：`python -m pytest tests/test_high_risk.py -q -k transaction`。依赖准备见reports/reproduce.md。
+
+范围：证明上述断言，不替代所有门户接口、断电恢复或真实模型准确率验收。

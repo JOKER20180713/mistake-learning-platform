@@ -1,0 +1,899 @@
+{
+  "run_id": 48336419832,
+  "run_url": "https://github.com/JOKER20180713/mistake-learning-platform/actions/runs/48336419832",
+  "head_sha": "622317dca2ea82c451c403ef3f5fd595f3817940",
+  "tested_sha": "50f8a1831ed978f18bed190aa76769cb8693e290",
+  "core": {
+    "job": "core",
+    "generated_utc": "2026-12-09T15:35:38.500137+00:00",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "sqlite": "3.55.0",
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "cpu_count": 4,
+    "run_id": "48336419832",
+    "run_attempt": "1",
+    "tested_sha": "50f8a1831ed978f18bed190aa76769cb8693e290",
+    "ref": "refs/pull/114/merge",
+    "repository": "JOKER20180713/mistake-learning-platform",
+    "results": {
+      "check-tests.xml": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "182",
+          "time": "236.253",
+          "timestamp": "2026-12-09T15:29:43.110277+00:00",
+          "hostname": "runnervmadfh8"
+        }
+      ],
+      "security-tests.xml": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "78",
+          "time": "62.713",
+          "timestamp": "2026-12-09T15:33:41.079171+00:00",
+          "hostname": "runnervmadfh8"
+        }
+      ],
+      "coverage.json": {
+        "covered_lines": 1094,
+        "num_statements": 1201,
+        "percent_covered": 91.09075770191507,
+        "percent_covered_display": "91",
+        "missing_lines": 107,
+        "excluded_lines": 0,
+        "percent_statements_covered": 91.09075770191507,
+        "percent_statements_covered_display": "91"
+      },
+      "e2e-demo.json": {
+        "checks": [
+          "teacher_draft_publish",
+          "student_upload",
+          "student_submission",
+          "student_revision",
+          "authorized_pdf"
+        ],
+        "page_errors": [],
+        "passed": true,
+        "data": "synthetic",
+        "browser": "Chromium",
+        "scope": "core teacher publication and student upload/submission/revision/PDF; not all migrated portal modules"
+      },
+      "dependency-audit.json": {
+        "dependencies": [
+          {
+            "name": "flask",
+            "version": "3.1.3",
+            "vulns": []
+          },
+          {
+            "name": "werkzeug",
+            "version": "3.1.9",
+            "vulns": []
+          },
+          {
+            "name": "pytest",
+            "version": "9.0.3",
+            "vulns": []
+          },
+          {
+            "name": "openai",
+            "version": "1.101.0",
+            "vulns": []
+          },
+          {
+            "name": "pillow",
+            "version": "13.0.0",
+            "vulns": []
+          },
+          {
+            "name": "bleach",
+            "version": "6.4.0",
+            "vulns": []
+          },
+          {
+            "name": "playwright",
+            "version": "1.47.0",
+            "vulns": []
+          },
+          {
+            "name": "waitress",
+            "version": "3.0.2",
+            "vulns": []
+          },
+          {
+            "name": "pytest-cov",
+            "version": "6.2.1",
+            "vulns": []
+          },
+          {
+            "name": "pymupdf",
+            "version": "1.25.5",
+            "vulns": []
+          },
+          {
+            "name": "pip-audit",
+            "version": "2.9.0",
+            "vulns": []
+          },
+          {
+            "name": "greenlet",
+            "version": "3.0.3",
+            "vulns": []
+          },
+          {
+            "name": "pyee",
+            "version": "12.0.0",
+            "vulns": []
+          },
+          {
+            "name": "anyio",
+            "version": "4.16.0",
+            "vulns": []
+          },
+          {
+            "name": "cyclonedx-python-lib",
+            "version": "9.1.0",
+            "vulns": []
+          },
+          {
+            "name": "distro",
+            "version": "1.9.0",
+            "vulns": []
+          },
+          {
+            "name": "httpx",
+            "version": "0.29.0",
+            "vulns": []
+          },
+          {
+            "name": "httpcore",
+            "version": "1.0.9",
+            "vulns": []
+          },
+          {
+            "name": "jiter",
+            "version": "0.19.0",
+            "vulns": []
+          },
+          {
+            "name": "license-expression",
+            "version": "30.4.4",
+            "vulns": []
+          },
+          {
+            "name": "packageurl-python",
+            "version": "0.17.6",
+            "vulns": []
+          },
+          {
+            "name": "pluggy",
+            "version": "1.7.0",
+            "vulns": []
+          },
+          {
+            "name": "py-serializable",
+            "version": "2.2.0",
+            "vulns": []
+          },
+          {
+            "name": "defusedxml",
+            "version": "0.7.1",
+            "vulns": []
+          },
+          {
+            "name": "pydantic",
+            "version": "2.14.4",
+            "vulns": []
+          },
+          {
+            "name": "pydantic-core",
+            "version": "2.50.5",
+            "vulns": []
+          },
+          {
+            "name": "sortedcontainers",
+            "version": "2.4.0",
+            "vulns": []
+          },
+          {
+            "name": "typing-extensions",
+            "version": "4.16.0",
+            "vulns": []
+          },
+          {
+            "name": "annotated-types",
+            "version": "0.8.0",
+            "vulns": []
+          },
+          {
+            "name": "blinker",
+            "version": "1.9.0",
+            "vulns": []
+          },
+          {
+            "name": "boolean-py",
+            "version": "5.0",
+            "vulns": []
+          },
+          {
+            "name": "cachecontrol",
+            "version": "0.15.0",
+            "vulns": []
+          },
+          {
+            "name": "msgpack",
+            "version": "1.2.4",
+            "vulns": []
+          },
+          {
+            "name": "click",
+            "version": "8.5.1",
+            "vulns": []
+          },
+          {
+            "name": "colorama",
+            "version": "0.4.6",
+            "vulns": []
+          },
+          {
+            "name": "coverage",
+            "version": "7.18.0",
+            "vulns": []
+          },
+          {
+            "name": "filelock",
+            "version": "4.4.1",
+            "vulns": []
+          },
+          {
+            "name": "h11",
+            "version": "0.16.0",
+            "vulns": []
+          },
+          {
+            "name": "idna",
+            "version": "3.21",
+            "vulns": []
+          },
+          {
+            "name": "iniconfig",
+            "version": "2.3.1",
+            "vulns": []
+          },
+          {
+            "name": "itsdangerous",
+            "version": "2.2.0",
+            "vulns": []
+          },
+          {
+            "name": "jinja2",
+            "version": "3.1.6",
+            "vulns": []
+          },
+          {
+            "name": "markupsafe",
+            "version": "3.0.4",
+            "vulns": []
+          },
+          {
+            "name": "pip-api",
+            "version": "0.0.35",
+            "vulns": []
+          },
+          {
+            "name": "pip-requirements-parser",
+            "version": "32.0.1",
+            "vulns": []
+          },
+          {
+            "name": "platformdirs",
+            "version": "4.14.10",
+            "vulns": []
+          },
+          {
+            "name": "pygments",
+            "version": "2.21.0",
+            "vulns": []
+          },
+          {
+            "name": "requests",
+            "version": "2.34.2",
+            "vulns": []
+          },
+          {
+            "name": "charset-normalizer",
+            "version": "3.5.3",
+            "vulns": []
+          },
+          {
+            "name": "urllib3",
+            "version": "2.8.0",
+            "vulns": []
+          },
+          {
+            "name": "certifi",
+            "version": "2026.11.20",
+            "vulns": []
+          },
+          {
+            "name": "rich",
+            "version": "15.0.0",
+            "vulns": []
+          },
+          {
+            "name": "markdown-it-py",
+            "version": "4.3.0",
+            "vulns": []
+          },
+          {
+            "name": "mdurl",
+            "version": "0.1.2",
+            "vulns": []
+          },
+          {
+            "name": "toml",
+            "version": "0.10.2",
+            "vulns": []
+          },
+          {
+            "name": "tqdm",
+            "version": "4.70.1",
+            "vulns": []
+          },
+          {
+            "name": "typing-inspection",
+            "version": "0.4.5",
+            "vulns": []
+          },
+          {
+            "name": "pyparsing",
+            "version": "3.3.3",
+            "vulns": []
+          },
+          {
+            "name": "sniffio",
+            "version": "1.3.1",
+            "vulns": []
+          },
+          {
+            "name": "webencodings",
+            "version": "0.6.1",
+            "vulns": []
+          }
+        ],
+        "fixes": []
+      },
+      "portal-dependency-audit.json": {
+        "dependencies": [
+          {
+            "name": "flask",
+            "version": "3.1.3",
+            "vulns": []
+          },
+          {
+            "name": "werkzeug",
+            "version": "3.1.9",
+            "vulns": []
+          },
+          {
+            "name": "pytest",
+            "version": "9.0.3",
+            "vulns": []
+          },
+          {
+            "name": "openai",
+            "version": "1.101.0",
+            "vulns": []
+          },
+          {
+            "name": "pillow",
+            "version": "13.0.0",
+            "vulns": []
+          },
+          {
+            "name": "bleach",
+            "version": "6.4.0",
+            "vulns": []
+          },
+          {
+            "name": "playwright",
+            "version": "1.47.0",
+            "vulns": []
+          },
+          {
+            "name": "waitress",
+            "version": "3.0.2",
+            "vulns": []
+          },
+          {
+            "name": "psycopg",
+            "version": "3.2.10",
+            "vulns": []
+          },
+          {
+            "name": "python-dotenv",
+            "version": "1.2.2",
+            "vulns": []
+          },
+          {
+            "name": "flask-cors",
+            "version": "6.0.1",
+            "vulns": []
+          },
+          {
+            "name": "requests",
+            "version": "2.33.0",
+            "vulns": []
+          },
+          {
+            "name": "beautifulsoup4",
+            "version": "4.14.3",
+            "vulns": []
+          },
+          {
+            "name": "reportlab",
+            "version": "4.4.7",
+            "vulns": []
+          },
+          {
+            "name": "pytest-cov",
+            "version": "6.2.1",
+            "vulns": []
+          },
+          {
+            "name": "pymupdf",
+            "version": "1.25.5",
+            "vulns": []
+          },
+          {
+            "name": "pip-audit",
+            "version": "2.9.0",
+            "vulns": []
+          },
+          {
+            "name": "greenlet",
+            "version": "3.0.3",
+            "vulns": []
+          },
+          {
+            "name": "psycopg-binary",
+            "version": "3.2.10",
+            "vulns": []
+          },
+          {
+            "name": "pyee",
+            "version": "12.0.0",
+            "vulns": []
+          },
+          {
+            "name": "anyio",
+            "version": "4.16.0",
+            "vulns": []
+          },
+          {
+            "name": "charset-normalizer",
+            "version": "3.5.3",
+            "vulns": []
+          },
+          {
+            "name": "cyclonedx-python-lib",
+            "version": "9.1.0",
+            "vulns": []
+          },
+          {
+            "name": "distro",
+            "version": "1.9.0",
+            "vulns": []
+          },
+          {
+            "name": "httpx",
+            "version": "0.29.0",
+            "vulns": []
+          },
+          {
+            "name": "httpcore",
+            "version": "1.0.9",
+            "vulns": []
+          },
+          {
+            "name": "idna",
+            "version": "3.21",
+            "vulns": []
+          },
+          {
+            "name": "jiter",
+            "version": "0.19.0",
+            "vulns": []
+          },
+          {
+            "name": "license-expression",
+            "version": "30.4.4",
+            "vulns": []
+          },
+          {
+            "name": "packageurl-python",
+            "version": "0.17.6",
+            "vulns": []
+          },
+          {
+            "name": "pluggy",
+            "version": "1.7.0",
+            "vulns": []
+          },
+          {
+            "name": "py-serializable",
+            "version": "2.2.0",
+            "vulns": []
+          },
+          {
+            "name": "defusedxml",
+            "version": "0.7.1",
+            "vulns": []
+          },
+          {
+            "name": "pydantic",
+            "version": "2.14.4",
+            "vulns": []
+          },
+          {
+            "name": "pydantic-core",
+            "version": "2.50.5",
+            "vulns": []
+          },
+          {
+            "name": "sortedcontainers",
+            "version": "2.4.0",
+            "vulns": []
+          },
+          {
+            "name": "typing-extensions",
+            "version": "4.16.0",
+            "vulns": []
+          },
+          {
+            "name": "urllib3",
+            "version": "2.8.0",
+            "vulns": []
+          },
+          {
+            "name": "annotated-types",
+            "version": "0.8.0",
+            "vulns": []
+          },
+          {
+            "name": "blinker",
+            "version": "1.9.0",
+            "vulns": []
+          },
+          {
+            "name": "boolean-py",
+            "version": "5.0",
+            "vulns": []
+          },
+          {
+            "name": "cachecontrol",
+            "version": "0.15.0",
+            "vulns": []
+          },
+          {
+            "name": "msgpack",
+            "version": "1.2.4",
+            "vulns": []
+          },
+          {
+            "name": "certifi",
+            "version": "2026.11.20",
+            "vulns": []
+          },
+          {
+            "name": "click",
+            "version": "8.5.1",
+            "vulns": []
+          },
+          {
+            "name": "colorama",
+            "version": "0.4.6",
+            "vulns": []
+          },
+          {
+            "name": "coverage",
+            "version": "7.18.0",
+            "vulns": []
+          },
+          {
+            "name": "filelock",
+            "version": "4.4.1",
+            "vulns": []
+          },
+          {
+            "name": "h11",
+            "version": "0.16.0",
+            "vulns": []
+          },
+          {
+            "name": "iniconfig",
+            "version": "2.3.1",
+            "vulns": []
+          },
+          {
+            "name": "itsdangerous",
+            "version": "2.2.0",
+            "vulns": []
+          },
+          {
+            "name": "jinja2",
+            "version": "3.1.6",
+            "vulns": []
+          },
+          {
+            "name": "markupsafe",
+            "version": "3.0.4",
+            "vulns": []
+          },
+          {
+            "name": "pip-api",
+            "version": "0.0.35",
+            "vulns": []
+          },
+          {
+            "name": "pip-requirements-parser",
+            "version": "32.0.1",
+            "vulns": []
+          },
+          {
+            "name": "platformdirs",
+            "version": "4.14.10",
+            "vulns": []
+          },
+          {
+            "name": "pygments",
+            "version": "2.21.0",
+            "vulns": []
+          },
+          {
+            "name": "rich",
+            "version": "15.0.0",
+            "vulns": []
+          },
+          {
+            "name": "markdown-it-py",
+            "version": "4.3.0",
+            "vulns": []
+          },
+          {
+            "name": "mdurl",
+            "version": "0.1.2",
+            "vulns": []
+          },
+          {
+            "name": "soupsieve",
+            "version": "4.1.4",
+            "vulns": []
+          },
+          {
+            "name": "toml",
+            "version": "0.10.2",
+            "vulns": []
+          },
+          {
+            "name": "tqdm",
+            "version": "4.70.1",
+            "vulns": []
+          },
+          {
+            "name": "typing-inspection",
+            "version": "0.4.5",
+            "vulns": []
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.4",
+            "vulns": []
+          },
+          {
+            "name": "pyparsing",
+            "version": "3.3.3",
+            "vulns": []
+          },
+          {
+            "name": "sniffio",
+            "version": "1.3.1",
+            "vulns": []
+          },
+          {
+            "name": "tzdata",
+            "version": "2026.6",
+            "vulns": []
+          },
+          {
+            "name": "webencodings",
+            "version": "0.6.1",
+            "vulns": []
+          }
+        ],
+        "fixes": []
+      }
+    }
+  },
+  "performance": {
+    "job": "performance",
+    "generated_utc": "2026-12-09T15:31:43.674929+00:00",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "sqlite": "3.55.0",
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "cpu_count": 4,
+    "run_id": "48336419832",
+    "run_attempt": "1",
+    "tested_sha": "50f8a1831ed978f18bed190aa76769cb8693e290",
+    "ref": "refs/pull/114/merge",
+    "repository": "JOKER20180713/mistake-learning-platform",
+    "results": {
+      "bench-matrix.json": {
+        "server": "Waitress 3.0.2 / 24 threads / HTTP keep-alive",
+        "python": "3.12.10",
+        "platform": "Windows-2025Server-10.0.26100-SP0",
+        "cpu_count": 4,
+        "synthetic": true,
+        "quick": false,
+        "results": [
+          {
+            "operation": "query",
+            "workers": 1,
+            "seconds": 10,
+            "requests": 2516,
+            "errors": 0,
+            "error_categories": {},
+            "p95_ms": 3.722,
+            "qps": 251.45,
+            "threshold_ms": 500,
+            "passed": true
+          },
+          {
+            "operation": "query",
+            "workers": 20,
+            "seconds": 60,
+            "requests": 24481,
+            "errors": 0,
+            "error_categories": {},
+            "p95_ms": 75.055,
+            "qps": 407.76,
+            "threshold_ms": 500,
+            "passed": true
+          },
+          {
+            "operation": "query",
+            "workers": 80,
+            "seconds": 10,
+            "requests": 3291,
+            "errors": 0,
+            "error_categories": {},
+            "p95_ms": 304.916,
+            "qps": 323.37,
+            "threshold_ms": 500,
+            "passed": true
+          },
+          {
+            "operation": "search",
+            "workers": 1,
+            "seconds": 10,
+            "requests": 2863,
+            "errors": 0,
+            "error_categories": {},
+            "p95_ms": 4.498,
+            "qps": 286.25,
+            "threshold_ms": 500,
+            "passed": true
+          },
+          {
+            "operation": "search",
+            "workers": 20,
+            "seconds": 60,
+            "requests": 24756,
+            "errors": 0,
+            "error_categories": {},
+            "p95_ms": 74.597,
+            "qps": 412.36,
+            "threshold_ms": 500,
+            "passed": true
+          },
+          {
+            "operation": "search",
+            "workers": 80,
+            "seconds": 10,
+            "requests": 3205,
+            "errors": 0,
+            "error_categories": {},
+            "p95_ms": 322.951,
+            "qps": 314.5,
+            "threshold_ms": 500,
+            "passed": true
+          },
+          {
+            "operation": "submit",
+            "workers": 1,
+            "seconds": 10,
+            "requests": 265,
+            "errors": 0,
+            "error_categories": {},
+            "p95_ms": 57.925,
+            "qps": 26.48,
+            "threshold_ms": 1000,
+            "passed": true
+          },
+          {
+            "operation": "submit",
+            "workers": 20,
+            "seconds": 60,
+            "requests": 4270,
+            "errors": 0,
+            "error_categories": {},
+            "p95_ms": 526.013,
+            "qps": 70.39,
+            "threshold_ms": 1000,
+            "passed": true
+          },
+          {
+            "operation": "submit",
+            "workers": 80,
+            "seconds": 10,
+            "requests": 774,
+            "errors": 0,
+            "error_categories": {},
+            "p95_ms": 1413.089,
+            "qps": 67.51,
+            "threshold_ms": 1000,
+            "passed": false
+          }
+        ],
+        "saturation": "first level failing latency/zero-error target, if any; not an infinite capacity claim",
+        "passed": true
+      }
+    }
+  },
+  "jobs": [
+    {
+      "id": 148418622974,
+      "name": "performance",
+      "conclusion": "success",
+      "url": "https://github.com/JOKER20180713/mistake-learning-platform/actions/runs/48336419832/job/148418622974"
+    },
+    {
+      "id": 148418623696,
+      "name": "portals (student, student-reference/AI新苗学生档案)",
+      "conclusion": "success",
+      "url": "https://github.com/JOKER20180713/mistake-learning-platform/actions/runs/48336419832/job/148418623696"
+    },
+    {
+      "id": 148418623726,
+      "name": "portals (teacher, student-reference/学校端教师端V1)",
+      "conclusion": "success",
+      "url": "https://github.com/JOKER20180713/mistake-learning-platform/actions/runs/48336419832/job/148418623726"
+    },
+    {
+      "id": 148418623939,
+      "name": "core",
+      "conclusion": "success",
+      "url": "https://github.com/JOKER20180713/mistake-learning-platform/actions/runs/48336419832/job/148418623939"
+    },
+    {
+      "id": 148418624034,
+      "name": "portal-runtime / portal-runtime",
+      "conclusion": "success",
+      "url": "https://github.com/JOKER20180713/mistake-learning-platform/actions/runs/48336419832/job/148418624034"
+    },
+    {
+      "id": 148425361792,
+      "name": "check",
+      "conclusion": "success",
+      "url": "https://github.com/JOKER20180713/mistake-learning-platform/actions/runs/48336419832/job/148425361792"
+    }
+  ],
+  "scope": "core regression, security, browser flow, portal builds, 20-worker performance, standalone portal and student/teacher browser login/logout",
+  "aggregate_conclusion": "success"
+}
