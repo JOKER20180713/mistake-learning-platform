@@ -40,7 +40,7 @@ def test_reused_functions_and_assets_unchanged():
     manifest=json.loads((root/'server/legacy/reuse-manifest.json').read_text(encoding='utf-8'))
     for record in manifest:
         path=root/record['target']
-        if record['mode']=='byte-copy' or 'unchanged extraction' in record['mode']:
+        if record['mode'] in ('byte-copy','replacement-generated') or 'unchanged extraction' in record['mode']:
             assert hashlib.sha256(path.read_bytes()).hexdigest()==record['sha256']
         if record['mode']=='function-extraction':
             text=path.read_text(encoding='utf-8')
