@@ -1,0 +1,10 @@
+CREATE TABLE school_org_schools(id INTEGER PRIMARY KEY, name TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE school_org_grades(id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE school_org_classes(id INTEGER PRIMARY KEY, school_id INTEGER NOT NULL REFERENCES school_org_schools(id), grade_id INTEGER REFERENCES school_org_grades(id), name TEXT NOT NULL, subject TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE student_profiles(id TEXT PRIMARY KEY, school_id INTEGER NOT NULL REFERENCES school_org_schools(id), name TEXT NOT NULL, student_number TEXT, class_id INTEGER REFERENCES school_org_classes(id), active INTEGER NOT NULL DEFAULT 1, version INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE student_memberships(student_id TEXT NOT NULL REFERENCES student_profiles(id), class_id INTEGER NOT NULL REFERENCES school_org_classes(id), active INTEGER NOT NULL DEFAULT 1, PRIMARY KEY(student_id,class_id));
+CREATE TABLE workspace_accounts(id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE, name TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('teacher','student')), student_id TEXT REFERENCES student_profiles(id), school_id INTEGER NOT NULL REFERENCES school_org_schools(id), password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, is_admin INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE teacher_class_roles(teacher_id INTEGER NOT NULL REFERENCES workspace_accounts(id),class_id INTEGER NOT NULL REFERENCES school_org_classes(id),PRIMARY KEY(teacher_id,class_id));
+CREATE TABLE workspace_sessions(token_hash TEXT PRIMARY KEY, account_id INTEGER NOT NULL REFERENCES workspace_accounts(id), csrf TEXT NOT NULL, expires_at INTEGER NOT NULL);
+CREATE TABLE workspace_promotions(draft_id TEXT PRIMARY KEY, student_id TEXT NOT NULL REFERENCES student_profiles(id), upload_id TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE workspace_audit(id INTEGER PRIMARY KEY, actor_id INTEGER, action TEXT NOT NULL, resource_id TEXT NOT NULL, details TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
