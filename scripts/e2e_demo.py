@@ -16,9 +16,9 @@ def main():
   app=create_app(directory,True)
   check_process=None;check_stream=None;command=None
   if a.with_checks:
-   command=['.work/tools/make.exe','check-risk','PYTHON='+str(Path(sys.executable).relative_to(Path.cwd())).replace('\\','/')]
+   command=[sys.executable,'-X','utf8','-m','pytest','tests/test_high_risk.py','-q','--tb=short']
    check_log=out/'recorded-check.log';check_stream=check_log.open('w',encoding='utf8')
-   check_process=subprocess.Popen(command,stdout=check_stream,stderr=subprocess.STDOUT,env={**os.environ,'PYTHONUTF8':'1'})
+   check_process=subprocess.Popen(command,cwd=Path(__file__).resolve().parents[1],stdout=check_stream,stderr=subprocess.STDOUT,env={**os.environ,'PYTHONUTF8':'1'})
    @app.get('/verification-evidence')
    def verification_evidence():
     result=check_process.poll();log=check_log.read_text(encoding='utf8',errors='replace')
@@ -56,7 +56,7 @@ def main():
      while check_process.poll() is None:page.wait_for_timeout(1000)
      assert check_process.returncode==0
      page.reload();page.get_by_text('进程退出码：0').wait_for();page.wait_for_timeout(3500);page.screenshot(path=str(out/'recorded-check.png'))
-     checks.append('recorded_make_check_risk')
+     checks.append('recorded_risk_checks')
     video=page.video;ctx.close()
     if video:video.save_as(str(out/'功能演示_真实浏览器.webm'))
     browser.close()
