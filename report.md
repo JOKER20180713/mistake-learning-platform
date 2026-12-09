@@ -8,7 +8,7 @@
 
 ## 1 一句话介绍
 
-**AI新苗学习平台帮助学生记录平时练习记录，提供针对性练习，规划长期学习路径。**学生上传整页练习照片，查看逐题核对、错题解释及“速查表＋详细解析”PDF，通过错题本、知识图谱定位薄弱内容，再进入练习和规划。教师从授权学生档案代传、组织练习与复核。正确、错误及订正历史共同保留，一次答对不直接认定长期掌握。需求依据：[docs/product/pdf-feedback-format-requirements.md](https://github.com/JOKER20180713/mistake-learning-platform/blob/codex/github-final-acceptance/docs/product/pdf-feedback-format-requirements.md)、[docs/product/portal-photo-feedback.md](https://github.com/JOKER20180713/mistake-learning-platform/blob/codex/github-final-acceptance/docs/product/portal-photo-feedback.md)。
+**AI新苗学习平台帮助学生记录平时练习记录，提供针对性练习，规划长期学习路径。**学生上传整页练习照片，查看逐题核对、错题解释及“速查表＋详细解析”PDF，通过错题本、知识图谱定位薄弱内容，再进入练习和规划。教师从授权学生档案代传、组织练习与复核。正确、错误及订正历史共同保留，一次答对不直接认定长期掌握。练习反馈规约与门户验收说明：[openspec/specs/practice-feedback/spec.md](https://github.com/JOKER20180713/mistake-learning-platform/blob/codex/github-final-acceptance/openspec/specs/practice-feedback/spec.md)、[docs/workflows/github-portal-verification.md](https://github.com/JOKER20180713/mistake-learning-platform/blob/codex/github-final-acceptance/docs/workflows/github-portal-verification.md)。
 
 ## 2 AI 写了什么
 

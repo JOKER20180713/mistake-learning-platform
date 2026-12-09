@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from urllib.parse import quote
 
-from flask import Blueprint, current_app, jsonify, request, send_file
+from flask import Blueprint, abort, current_app, jsonify, make_response, request, send_file
 
 from ..db import get_db
 from app.algorithms.paper_generation import (
@@ -168,11 +168,22 @@ def delete_teacher_study_plan(plan_id: int):
         return jsonify({"ok": False, "error": "study_plan_deletion_failed", "detail": str(exc)}), 500
 
 
+def _planning_student_id(value):
+    student_id = as_int(value)
+    if not student_id:
+        abort(make_response(jsonify(ok=False, error="missing_student_id"), 400))
+    authorize = current_app.extensions.get("authorize_planning_student")
+    if authorize is None:
+        abort(make_response(jsonify(ok=False, error="authentication_required"), 401))
+    denial = authorize(student_id)
+    if denial is not None:
+        abort(make_response(denial))
+    return student_id
+
+
 @bp.get("/ai-learning/planning/overview")
 def get_study_planning_overview():
-    student_id = as_int(request.args.get("student_id"))
-    if not student_id:
-        return jsonify({"ok": False, "error": "missing_student_id"}), 400
+    student_id = _planning_student_id(request.args.get("student_id"))
     try:
         anchor = date.fromisoformat(str(request.args.get("date") or date.today().isoformat())[:10])
     except ValueError:
@@ -186,8 +197,7 @@ def get_study_planning_overview():
 @bp.post("/ai-learning/planning/sessions")
 def add_study_planning_session():
     data = request.get_json(silent=True) or {}
-    if not as_int(data.get("student_id")):
-        return jsonify({"ok": False, "error": "missing_student_id"}), 400
+    data["student_id"] = _planning_student_id(data.get("student_id"))
     conn = get_db()
     try:
         result = create_manual_session(conn, data)
@@ -198,18 +208,14 @@ def add_study_planning_session():
 
 @bp.delete("/ai-learning/planning/sessions/<int:session_id>")
 def remove_study_planning_session(session_id: int):
-    student_id = as_int(request.args.get("student_id"))
-    if not student_id:
-        return jsonify({"ok": False, "error": "missing_student_id"}), 400
+    student_id = _planning_student_id(request.args.get("student_id"))
     deleted = delete_manual_session(get_db(), student_id=int(student_id), session_id=session_id)
     return jsonify({"ok": True, "deleted": deleted})
 
 
 @bp.get("/ai-learning/planning/remedial-books")
 def get_study_planning_remedial_books():
-    student_id = as_int(request.args.get("student_id"))
-    if not student_id:
-        return jsonify({"ok": False, "error": "missing_student_id"}), 400
+    student_id = _planning_student_id(request.args.get("student_id"))
     books = list_remedial_books(get_db(), student_id=int(student_id))
     return jsonify({"ok": True, "data": {"books": books}})
 
@@ -217,8 +223,7 @@ def get_study_planning_remedial_books():
 @bp.post("/ai-learning/planning/seven-day-plan")
 def add_study_planning_seven_day_plan():
     data = request.get_json(silent=True) or {}
-    if not as_int(data.get("student_id")):
-        return jsonify({"ok": False, "error": "missing_student_id"}), 400
+    data["student_id"] = _planning_student_id(data.get("student_id"))
     try:
         plan = create_seven_day_plan(get_db(), data)
         return jsonify({"ok": True, "data": {"plan": plan}})
@@ -229,9 +234,7 @@ def add_study_planning_seven_day_plan():
 @bp.post("/ai-learning/planning/tasks/<int:task_id>/submit")
 def submit_study_planning_task(task_id: int):
     data = request.get_json(silent=True) or {}
-    student_id = as_int(data.get("student_id") or request.args.get("student_id"))
-    if not student_id:
-        return jsonify({"ok": False, "error": "missing_student_id"}), 400
+    student_id = _planning_student_id(data.get("student_id") or request.args.get("student_id"))
     try:
         plan = submit_plan_task(get_db(), student_id=int(student_id), task_id=task_id)
         return jsonify({"ok": True, "data": {"plan": plan}})

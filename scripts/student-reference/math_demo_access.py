@@ -12,6 +12,35 @@ from feedback_bridge import IDENTITY,GRANT
 SID=10001
 TEACHER_ASSETS=GRANT+'_math_teacher'
 def install(app,bridge):
+    def authorize_student(student_id, *, imported=False):
+        auth = request.headers.get('Authorization', '').split()
+        if auth:
+            from app.routes.authteachers import decode_jwt
+            claims = decode_jwt(auth[1]) if len(auth) == 2 and auth[0].lower() == 'bearer' else None
+            if not claims or claims.get('typ') != 'access' or 'school' not in claims.get('roles', []):
+                return jsonify(ok=False, error='authentication_required'), 401
+            actor = int(claims['uid'])
+            allowed = bridge.authorized('teacher', actor, student_id)
+            if imported and allowed == student_id:
+                g.math_teacher = (actor, int(claims['exp']))
+        else:
+            identity = bridge.read(request.cookies.get(IDENTITY, ''))
+            allowed = None
+            if identity and identity['role'] == 'identity':
+                allowed = bridge.authorized('student', identity['actor'], student_id)
+            teacher = None
+            if imported and '/assets/' in unquote(request.path):
+                teacher = bridge.read(request.cookies.get(TEACHER_ASSETS, ''))
+            if allowed != student_id and teacher and teacher['role'] == 'math_teacher':
+                allowed = bridge.authorized('teacher', teacher['actor'], student_id)
+            if not identity and not teacher:
+                return jsonify(ok=False, error='authentication_required'), 401
+        if allowed != student_id:
+            return jsonify(ok=False, error='student_scope_denied'), 403
+        return None
+
+    app.extensions['authorize_planning_student'] = authorize_student
+
     @app.before_request
     def protect_imported_student():
         if not request.path.startswith('/api/') or request.path.startswith(('/api/auth/','/api/authteachers/','/api/photo-feedback/')):return None
@@ -42,22 +71,7 @@ def install(app,bridge):
             if paper:
                 target=target or bool(db.execute('SELECT 1 FROM question_bank_papers WHERE paper_id=%s AND owner_student_id=%s',(paper[1],SID)).fetchone())
         if not target:return None
-        auth=request.headers.get('Authorization','').split()
-        if auth:
-            from app.routes.authteachers import decode_jwt
-            claims=decode_jwt(auth[1]) if len(auth)==2 and auth[0].lower()=='bearer' else None
-            if not claims or claims.get('typ')!='access' or 'school' not in claims.get('roles',[]):return jsonify(ok=False,error='authentication_required'),401
-            allowed=bridge.authorized('teacher',int(claims['uid']),SID)
-            if allowed==SID:g.math_teacher=(int(claims['uid']),int(claims['exp']))
-        else:
-            identity=bridge.read(request.cookies.get(IDENTITY,''))
-            allowed=bridge.authorized('student',identity['actor'],SID) if identity and identity['role']=='identity' else None
-            teacher=bridge.read(request.cookies.get(TEACHER_ASSETS,'')) if '/assets/' in path else None
-            if allowed!=SID and teacher and teacher['role']=='math_teacher':
-                allowed=bridge.authorized('teacher',teacher['actor'],SID)
-            if not identity and not teacher:return jsonify(ok=False,error='authentication_required'),401
-        if allowed!=SID:return jsonify(ok=False,error='student_scope_denied'),403
-        return None
+        return authorize_student(SID, imported=True)
 
     @app.after_request
     def teacher_asset_cookie(response):
