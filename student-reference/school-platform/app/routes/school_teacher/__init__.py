@@ -1,0 +1,2 @@
+"""School teacher endpoints."""
+
