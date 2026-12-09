@@ -84,13 +84,13 @@ def test_profile_multiclass_and_owner_scopes(app):
 @pytest.mark.parametrize('related',[['ch:1'],['kp:1'],['sec:999'],[{}]])
 def test_graph_rejects_non_display_leaves(app,related):
     c=auth(app);iid,_=add(app,c)
-    assert review(app,c,iid,related_node_ids=related,error_nodes=[]).status_code==422
+    assert review(app,c,iid,related_node_ids=related,error_nodes=[]).status_code==400
     assert c.get('/api/v1/items/'+iid).json['data']['result'] is None
 
 def test_graph_evidence_versions_dedup_history(app):
     c=auth(app);iid,ct=add(app,c);sid=app.config['TEST_DRAFT']['student_id']
-    assert review(app,c,iid,error_nodes=[dict(node_id='sec:1',evidence='made up')]).status_code==422
-    assert review(app,c,iid,graph_version='old').status_code==422
+    assert review(app,c,iid,error_nodes=[dict(node_id='sec:1',evidence='made up')]).status_code==400
+    assert review(app,c,iid,graph_version='old').status_code==400
     assert review(app,c,iid).status_code==200
     tree=c.get('/api/v1/graph/tree/'+sid).json['data']['root'];assert tree['practice_count']==1 and tree['rate']==0 and not tree['is_weak']
     assert review(app,c,iid,version=2).status_code==412
@@ -116,7 +116,7 @@ def test_no_answer_has_no_personal_error(app,state):
     c=auth(app);iid,ct=add(app,c)
     ct.update(student_answer='',answer_state=state)
     assert post(c,'/items/'+iid,dict(version=2,content=ct,confirmed=True),'PATCH').status_code==200
-    assert review(app,c,iid,version=3).status_code==422
+    assert review(app,c,iid,version=3).status_code==400
     assert review(app,c,iid,version=3,result='unanswered' if state=='blank' else 'pending_review',error_nodes=[]).status_code==200
     assert c.get('/api/v1/items/'+iid).json['data']['result']['error_nodes']==[]
 
