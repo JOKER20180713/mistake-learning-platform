@@ -1,6 +1,7 @@
 name: Full portal startup and verification
 on:
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -32,6 +33,7 @@ jobs:
       - name: Generate ephemeral synthetic credentials
         shell: bash
         run: |
+          python scripts/ci_evidence.py --prepare
           echo "PORTAL_DATA_DIR=$RUNNER_TEMP/portal-data" >> "$GITHUB_ENV"
           echo "PHOTO_DATA_DIR=$RUNNER_TEMP/photo-data" >> "$GITHUB_ENV"
           secret=$(openssl rand -hex 32)
@@ -69,7 +71,7 @@ jobs:
           python run_portal.py > "$RUNNER_TEMP/portal-startup.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/portal.pid"
           for n in $(seq 1 60); do if curl -fsS http://127.0.0.1:8080/health/ready; then break; fi; sleep 2; done
-          curl -fsS http://127.0.0.1:8080/health/ready
+          curl -fsS http://127.0.0.1:8080/health/ready || { cat "$RUNNER_TEMP/portal-startup.log"; exit 1; }
       - name: Verify teacher, students, scope and PDF from artifact
         shell: bash
         run: |
@@ -92,6 +94,8 @@ jobs:
           name: full-portal-evidence-${{ github.sha }}
           path: |
             ${{ runner.temp }}/portal-release/reports/evidence/portal-standalone.json
+            ${{ runner.temp }}/portal-release/reports/evidence/*-login.png
+            ${{ runner.temp }}/portal-release/reports/evidence/*-logout.png
             ${{ runner.temp }}/portal-startup.log
             reports/evidence/portal-artifact.json
             reports/evidence/monitor-probe.json

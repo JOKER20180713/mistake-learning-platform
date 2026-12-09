@@ -1,0 +1,31 @@
+{
+  "run_id": 48336419832,
+  "head_sha": "622317dca2ea82c451c403ef3f5fd595f3817940",
+  "job_id": 148418624034,
+  "url": "https://github.com/JOKER20180713/mistake-learning-platform/actions/runs/48336419832/job/148418624034",
+  "result": {
+    "passed": true,
+    "checks": [
+      "/health/live",
+      "/health/ready",
+      "/student/",
+      "/teacher/",
+      "student_1_login",
+      "student_1_photo_scope",
+      "student_2_login",
+      "student_2_photo_scope",
+      "student_3_login",
+      "student_3_photo_scope",
+      "teacher_login_photo_scope",
+      "/api/catalog/books",
+      "/api/catalog/chapters",
+      "/api/catalog/knowledge-tree",
+      "real_pdf",
+      "student_browser_login_and_refresh",
+      "student_browser_logout_and_refresh",
+      "teacher_browser_login_and_refresh",
+      "teacher_browser_logout_and_refresh"
+    ],
+    "scope": "full student/teacher portal boot + PostgreSQL + integrated photo identity + real PDF + browser login/refresh/logout; synthetic data, no live model call"
+  }
+}

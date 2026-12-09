@@ -1,4 +1,4 @@
-* text=auto
+* text=auto eol=lf
 *.md text eol=lf
 *.json text eol=lf
 *.yaml text eol=lf
@@ -9,3 +9,4 @@
 # Reuse manifests verify exact bytes; never normalize vendored source on checkout.
 server/legacy/** -text
 frontend/legacy/** -text
+
