@@ -1,0 +1,6 @@
+完整解码通过；分章抽帧核对见 film 元数据。成片编码、时长和非静音检查摘录
+Duration: 00:02:24.72, start: 0.000000, bitrate: 220 kb/s
+Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1440x900 [SAR 1:1 DAR 8:5], 100 kb/s, 25 fps, 25 tbr, 12800 tbn (default)
+Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 113 kb/s (default)
+[Parsed_volumedetect_0 @ 0x144604090] mean_volume: -21.5 dB
+[Parsed_volumedetect_0 @ 0x144604090] max_volume: -4.3 dB

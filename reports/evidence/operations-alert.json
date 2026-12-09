@@ -1,0 +1,37 @@
+{
+  "alerts": [
+    {
+      "action": "检查ready、依赖和request_id日志",
+      "errors": 18,
+      "event": "alert",
+      "level": "ERROR",
+      "owner": "backend",
+      "request_id": "0009f19ab829464e9a32371f54ce54df",
+      "requests": 20,
+      "rule": "http_5xx_5m"
+    }
+  ],
+  "http": {
+    "errors": 21,
+    "p95_ms": 88.16,
+    "requests": 26
+  },
+  "skills": {
+    "feedback": {
+      "errors": 0,
+      "p95_ms": 0,
+      "requests": 0
+    },
+    "recognize": {
+      "errors": 0,
+      "p95_ms": 0,
+      "requests": 0
+    },
+    "review": {
+      "errors": 0,
+      "p95_ms": 0,
+      "requests": 0
+    }
+  },
+  "window": "当前进程最近至多20000次请求；重启后重置，历史见JSON日志"
+}

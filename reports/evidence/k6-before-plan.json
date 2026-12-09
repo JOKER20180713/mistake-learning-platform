@@ -1,0 +1,4 @@
+[
+  "SCAN learning_files",
+  "USE TEMP B-TREE FOR ORDER BY"
+]

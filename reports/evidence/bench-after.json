@@ -1,0 +1,183 @@
+{
+  "variant": "after",
+  "endpoint": "GET /api/v1/uploads/target",
+  "transport": "real loopback HTTP, threaded Werkzeug; not production server",
+  "workers": 20,
+  "duration_seconds": 60,
+  "elapsed_seconds": 60.137,
+  "seed_file_rows": 50000,
+  "requests": 150784,
+  "errors": 117858,
+  "error_categories": {
+    "OSError:49": 117858
+  },
+  "failure_details": [
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    },
+    {
+      "phase": "connect_send",
+      "error_type": "OSError",
+      "os_code": 49,
+      "request_id": null
+    }
+  ],
+  "p95_ms": 22.029,
+  "qps": 2507.329,
+  "query_plan": [
+    "SEARCH learning_files USING INDEX learning_files_upload_order (upload_id=?)"
+  ],
+  "python": "3.12.14",
+  "platform": "macOS-26.4-arm64-arm-64bit",
+  "cpu_count": 10,
+  "script_sha256": "eda0b1def0b48924c4b57b719671a1988e0c168ab999a6d95226d0af4fefc022",
+  "thresholds": {
+    "p95_ms_max": 500,
+    "requests_min": 200,
+    "errors_max": 0,
+    "qps_min": 10
+  },
+  "scope": "Synthetic local main-app material detail only; no real LLM, no migrated PostgreSQL portal, no saturation claim.",
+  "passed": false
+}

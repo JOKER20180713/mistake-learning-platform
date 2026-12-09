@@ -1,0 +1,81 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "gender_from_provider": "Male",
+  "locale": "zh-CN",
+  "voice_rate": "+8%",
+  "duration_seconds": 144.72,
+  "chapters": [
+    {
+      "id": "01_intro",
+      "start_seconds": 0,
+      "duration_seconds": 16.6,
+      "raw_seconds": 2.2,
+      "audio_seconds": 15.5,
+      "speed_multiplier": 1,
+      "spoken_text": "学生算一道加法题，把一加一写成了三。老师需要知道，他当时写了什么，为什么判错，以后还能不能找到这次记录。新苗把作答原图、老师的复核和知识点连在一起。我们用这道小题走一遍。"
+    },
+    {
+      "id": "02_people",
+      "start_seconds": 16.6,
+      "duration_seconds": 20.37,
+      "raw_seconds": 2.24,
+      "audio_seconds": 19.27,
+      "speed_multiplier": 1,
+      "spoken_text": "孙翌程做上传、审核和图谱页面，司浩鸣负责接口、数据和合并门禁，周潇洋负责模型检索与公共配置。三人的一百一十一个拉取请求都已合入。人工智能助手按七类清单审查代码，脚本把发现的问题转成可重复的检查。"
+    },
+    {
+      "id": "03_gate",
+      "start_seconds": 36.97,
+      "duration_seconds": 19.48,
+      "raw_seconds": 2.2,
+      "audio_seconds": 18.36,
+      "speed_multiplier": 1,
+      "spoken_text": "上传第二张照片时，如果写到一半失败，只回滚数据库还不够，第一张照片可能留在磁盘上。远端回放旧实现，八项检查有两项失败。把路径登记提前，再把文件清理纳入同一段异常处理，重新运行后八项全部通过。"
+    },
+    {
+      "id": "04_check",
+      "start_seconds": 56.45,
+      "duration_seconds": 16.12,
+      "raw_seconds": 8.48,
+      "audio_seconds": 15.02,
+      "speed_multiplier": 1,
+      "spoken_text": "现在运行报告里的第一条命令。它用多个客户端同时提交同一任务，验证任务只创建一次，也检查上传失败后的回滚和文件访问权限。看屏幕下方，本次八项通过，命令正常退出。"
+    },
+    {
+      "id": "05_shared",
+      "start_seconds": 72.57,
+      "duration_seconds": 17.4,
+      "raw_seconds": 3.52,
+      "audio_seconds": 16.3,
+      "speed_multiplier": 1,
+      "spoken_text": "第二条命令运行前端公共组件的测试。题面会经过统一的渲染逻辑，图片也有明确的接收规则。终端最后列出用例总数和失败数。两条命令执行完毕，现在进入老师实际使用的页面。"
+    },
+    {
+      "id": "06_login",
+      "start_seconds": 89.97,
+      "duration_seconds": 17.64,
+      "raw_seconds": 11.56,
+      "audio_seconds": 16.54,
+      "speed_multiplier": 0.699,
+      "spoken_text": "用演示教师账号登录，选中这位学生，打开上传页面。我给这张练习照片填写标题，提交后，系统提示照片已经保存。本次演示没有连接在线模型，老师可以用原图继续人工核验。"
+    },
+    {
+      "id": "07_review",
+      "start_seconds": 107.61,
+      "duration_seconds": 18.45,
+      "raw_seconds": 8.32,
+      "audio_seconds": 17.35,
+      "speed_multiplier": 0.48,
+      "spoken_text": "进入识别与审核，补上题干，并把学生原来写的三单独录入。确认后切换到图谱评价，选中错误和对应的知识点，写清一加一应该等于二，再保存人工结论。这样，下次查看时还能追溯判错的理由。"
+    },
+    {
+      "id": "08_end",
+      "start_seconds": 126.06,
+      "duration_seconds": 18.64,
+      "raw_seconds": 6.44,
+      "audio_seconds": 17.52,
+      "speed_multiplier": 0.368,
+      "spoken_text": "最后打开知识图谱与错题，刚才的练习已经标记为已人工复核。一道题答错，只能说明这一次作答有误。把原答和复核历史都留下，老师才有依据安排下一次练习。以上是当前合并版本的本地演示。"
+    }
+  ]
+}

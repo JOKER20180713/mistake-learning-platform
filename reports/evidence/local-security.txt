@@ -1,0 +1,10 @@
+python -X utf8 scripts/check.py security
++ python -X utf8 scripts/source_audit.py
+{"python_files": 79, "text_files": 169, "issues": [], "scope": "main project source only; excludes student-reference, generated web assets, data and report evidence"}
++ python -X utf8 -m pytest tests/test_identity.py tests/test_high_risk.py tests/test_source_audit.py -q --tb=short --junitxml=reports/evidence/security-tests.xml
+........................................................................ [ 92%]
+......                                                                   [100%]
+78 passed in 17.86s
++ python -m pip_audit -r requirements.txt -r requirements-check.txt --progress-spinner off --format json --output reports/evidence/dependency-audit.json
+No known vulnerabilities found
+PASS check security
