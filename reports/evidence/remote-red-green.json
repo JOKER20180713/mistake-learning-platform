@@ -1,0 +1,14 @@
+{
+  "red": {
+    "sha": "b26e342f4b1236ab96b96c5213101f34594c90b9",
+    "url": "https://github.com/JOKER20180713/mistake-learning-platform/actions/runs/48196241759",
+    "result": "2 failed, 6 passed; exit 2"
+  },
+  "green": {
+    "sha": "276cf7878f15b3ab13b57f5ec7d9985c0b350517",
+    "url": "https://github.com/JOKER20180713/mistake-learning-platform/actions/runs/48196585528",
+    "result": "8 passed"
+  },
+  "pr_draft": true,
+  "merged": false
+}
