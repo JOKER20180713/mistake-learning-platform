@@ -1,0 +1,41 @@
+python -X utf8 scripts/check.py risk
++ C:\Users\joker\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -m pytest tests/test_high_risk.py -q --tb=short
+FF......                                                                 [100%]
+================================== FAILURES ===================================
+_______ test_transaction_upload_write_failure_leaves_no_orphans[False] ________
+tests\test_high_risk.py:43: in test_transaction_upload_write_failure_leaves_no_orphans
+    assert after==before_files, 'failed upload left orphan files'
+E   AssertionError: failed upload left orphan files
+E   assert {WindowsPath(...ND\xaeB`\x82'} == {WindowsPath(...ND\xaeB`\x82'}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Left contains 1 more item:
+E     {WindowsPath('7ad26a7b383245eeb3a41db33129a82b.png'): b'\x89PNG\r\n\x1a\n'
+E                                                           b'\x00\x00\x00\rIHDR'
+E                                                           b'\x00\x00\x00<'
+E                                                           b'\x00\x00\x00P'...
+E     
+E     ...Full output truncated, use '-vv' to show
+------------------------------ Captured log call ------------------------------
+ERROR    server.student_workspace:student_workspace.py:264 Workspace error type=OSError request=4af91f7cc1e342be9a64143020b2899d
+________ test_transaction_upload_write_failure_leaves_no_orphans[True] ________
+tests\test_high_risk.py:43: in test_transaction_upload_write_failure_leaves_no_orphans
+    assert after==before_files, 'failed upload left orphan files'
+E   AssertionError: failed upload left orphan files
+E   assert {WindowsPath(...x82\r\n', ...} == {WindowsPath(...ND\xaeB`\x82'}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Left contains 2 more items:
+E     {WindowsPath('0617bdddfc454f1ba9cc1a36b3355500.png'): b'\x89PNG\r\n\x1a\n'
+E                                                           b'\x00\x00',
+E      WindowsPath('270986bec15b43f0b048f2de8a960618.png'): b'\x89PNG\r\n\x1a\n'
+E                                                           b'\x00\x00\x00\rIHDR'...
+E     
+E     ...Full output truncated, use '-vv' to show
+------------------------------ Captured log call ------------------------------
+ERROR    server.student_workspace:student_workspace.py:264 Workspace error type=OSError request=1e318ce3e98244289b29c2f038052af3
+=========================== short test summary info ===========================
+FAILED tests/test_high_risk.py::test_transaction_upload_write_failure_leaves_no_orphans[False]
+FAILED tests/test_high_risk.py::test_transaction_upload_write_failure_leaves_no_orphans[True]
+2 failed, 6 passed in 20.65s
+make: *** [Makefile:6: check-risk] Error 1
