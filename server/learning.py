@@ -1,5 +1,7 @@
 """Learning API and durable local jobs; wraps reused components with current resource permissions."""
 import hashlib, io, json, math, re, threading, time
+from collections import deque
+from contextlib import contextmanager
 from pathlib import Path
 from flask import Blueprint, current_app, g, request, send_from_directory
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -13,9 +15,9 @@ RESULTS={'correct','incorrect','partial','unanswered','pending_review'}
 CONTENT_KEYS={'number','stem','student_answer','reference_answer','annotations','answer_state','knowledge_points','regions','has_diagram','diagram_source'}
 
 class Problem(Exception):
-    def __init__(self,message,status=422):self.message,self.status=message,status
+    def __init__(self,message,status=400,code=None,data=None):self.message,self.status,self.code,self.data=message,status,code,data
 
-def fail(message,status=422):raise Problem(message,status)
+def fail(message,status=400):raise Problem(message,status)
 def actor():return f"{g.user['role']}:{g.user['subject_id']}"
 def body(keys):
     value=request.get_json(silent=True)
@@ -46,6 +48,25 @@ def item(item_id):
     upload(row['upload_id']);return row
 
 def mutate(payload,operation,status=200):
+    # SQLite permits one writer. FIFO admission avoids busy-timeout starvation
+    # between short transactions in this single-process Waitress deployment.
+    with write_turn():
+        return _mutate(payload,operation,status)
+
+@contextmanager
+def write_turn():
+    condition,waiting=current_app.extensions['learning_writer']
+    ticket=object()
+    with condition:
+        waiting.append(ticket)
+        if not condition.wait_for(lambda:waiting[0] is ticket,timeout=8):
+            waiting.remove(ticket);condition.notify_all();fail('写入繁忙，请稍后重试',503)
+    try:yield
+    finally:
+        with condition:
+            waiting.popleft();condition.notify_all()
+
+def _mutate(payload,operation,status=200):
     from .application import reply
     key=request.headers.get('Idempotency-Key','')
     if not re.fullmatch(r'[A-Za-z0-9_-]{8,100}',key):fail('请提供有效的操作编号后重试')
@@ -54,12 +75,17 @@ def mutate(payload,operation,status=200):
     try:
         prior=db.execute('SELECT * FROM learning_requests WHERE actor=? AND key=?',(actor(),key)).fetchone()
         if prior:
-            if prior['path']!=request.path or prior['digest']!=digest:fail('同一操作编号对应的内容已改变，请重新提交',409)
+            if prior['path']!=request.path or prior['digest']!=digest:raise Problem('同一操作编号对应的内容已改变，请重新提交',409,'IDEMPOTENCY_CONFLICT')
             db.rollback();return reply(json.loads(prior['response']),prior['status'])
         result=operation()
         db.execute('INSERT INTO learning_requests VALUES(?,?,?,?,?,?)',(actor(),key,request.path,digest,dumps(result),status));db.commit()
         return reply(result,status)
-    except Exception:db.rollback();raise
+    except Exception as error:
+        db.rollback()
+        if isinstance(error,Problem) and error.status in {403,404}:
+            monitor=current_app.extensions.get('monitor')
+            if monitor:monitor.log({'event':'write_denied','request_id':g.request_id,'endpoint':request.endpoint,'role':g.user['role'],'result':error.status,'duration_ms':0})
+        raise
 
 def validate_content(data,upload_id,allow_empty=False):
     if not isinstance(data,dict) or set(data)-CONTENT_KEYS:fail('题目字段不符合要求')
@@ -338,6 +364,7 @@ def normalize_result(raw,content):
     return result
 
 def run_job(app,job_id):
+    started=time.perf_counter()
     from .application import identity
     with app.app_context():
         db=get_db();j=db.execute('SELECT * FROM learning_jobs WHERE id=?',(job_id,)).fetchone()
@@ -414,6 +441,12 @@ def run_job(app,job_id):
             if j['kind']=='feedback':
                 db.execute("UPDATE feedback_reports SET state=CASE WHEN content IS NULL THEN 'failed' ELSE 'pdf_failed' END,error=?,finished_at=CURRENT_TIMESTAMP WHERE job_id=?",(message[:300],job_id));db.commit()
 
+        finally:
+            monitor=app.extensions.get('monitor')
+            if monitor:
+                state=db.execute('SELECT state FROM learning_jobs WHERE id=?',(job_id,)).fetchone()
+                monitor.skill(j['kind'],state[0] if state else 'failed',round((time.perf_counter()-started)*1000,2),job_id)
+
 def start_worker(app):
     if app.testing:return
     def loop():
@@ -430,9 +463,10 @@ def start_worker(app):
 def register_learning(app):
     from .application import reply
     from . import practice
+    app.extensions['learning_writer']=(threading.Condition(),deque())
     with app.app_context():initialize_learning()
     app.register_blueprint(bp)
     @app.errorhandler(Problem)
     def problem(error):
-        codes={403:'ACCESS_DENIED',404:'RESOURCE_NOT_FOUND',409:'STATE_CONFLICT',412:'VERSION_CONFLICT',413:'PAYLOAD_TOO_LARGE',415:'UNSUPPORTED_MEDIA_TYPE',422:'VALIDATION_FAILED',429:'RATE_LIMITED',503:'DEPENDENCY_UNAVAILABLE'}
-        return reply(status=error.status,code=codes.get(error.status,'VALIDATION_FAILED'),message=error.message)
+        codes={403:'ACCESS_DENIED',404:'RESOURCE_NOT_FOUND',409:'STATE_CONFLICT',412:'VERSION_CONFLICT',413:'PAYLOAD_TOO_LARGE',415:'UNSUPPORTED_MEDIA_TYPE',400:'VALIDATION_FAILED',429:'RATE_LIMITED',503:'DEPENDENCY_UNAVAILABLE'}
+        return reply(data=error.data,status=error.status,code=error.code or codes.get(error.status,'VALIDATION_FAILED'),message=error.message)

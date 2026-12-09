@@ -29,7 +29,7 @@ def denied(status=404):
         401: ('AUTH_UNAUTHENTICATED','会话无效，请重新登录'),
         403: ('ACCESS_DENIED','当前账号无此操作权限'),
         404: ('RESOURCE_NOT_FOUND','资源不存在'),
-        422: ('VALIDATION_FAILED','输入不符合要求，请检查标记字段'),
+        400: ('VALIDATION_FAILED','输入不符合要求，请检查标记字段'),
         429: ('RATE_LIMITED','请求次数超过限制，请稍后重试'),
     }[status]
     return reply(status=status, code=code, message=message)
@@ -156,7 +156,7 @@ def create_app(data_dir=None, testing=False):
 
     @app.errorhandler(HTTPException)
     def http_error(error):
-        if error.code in {401,403,404,422}:
+        if error.code in {401,403,404,400}:
             return denied(error.code)
         return reply(status=error.code, code='VALIDATION_FAILED', message='请求无法处理')
 
@@ -189,17 +189,18 @@ def create_app(data_dir=None, testing=False):
 
     @app.get('/health/ready')
     def ready():
-        get_db().execute('SELECT 1 FROM identity_accounts LIMIT 1')
+        try:get_db().execute('SELECT 1 FROM identity_accounts LIMIT 1')
+        except Exception:return reply({'status':'unavailable'},503,'DEPENDENCY_UNAVAILABLE','数据库暂不可用')
         return reply({'status':'ready'})
 
     @app.post('/api/v1/auth/login')
     def login():
         p = request.get_json(silent=True)
         if not isinstance(p, dict) or set(p) - {'role','username','password'}:
-            return denied(422)
+            return denied(400)
         role, name, password = p.get('role'),p.get('username'),p.get('password')
         if role not in {'teacher','student'} or not isinstance(name,str) or not isinstance(password,str) or not 1 <= len(name) <= 80 or not 1 <= len(password) <= 128:
-            return denied(422)
+            return denied(400)
         key = (request.remote_addr, role, name.strip().casefold())
         now = int(time.time())
         if len(attempts) > 1000:
@@ -276,15 +277,15 @@ def create_app(data_dir=None, testing=False):
     @app.get('/api/v1/materials')
     def materials():
         if set(request.args) - {'q','page','page_size','student_id'}:
-            return denied(422)
+            return denied(400)
         try:
             page, size = int(request.args.get('page',1)),int(request.args.get('page_size',20))
             sid = int(request.args['student_id']) if 'student_id' in request.args else None
         except ValueError:
-            return denied(422)
+            return denied(400)
         q = request.args.get('q','').strip()
         if page < 1 or not 1 <= size <= 100 or len(q) > 100:
-            return denied(422)
+            return denied(400)
         if sid is not None and not can_student(sid):
             return denied()
         scope, args = scope_sql()
@@ -312,4 +313,6 @@ def create_app(data_dir=None, testing=False):
 
     from .learning import register_learning
     register_learning(app)
+    from .observability import install as install_observability
+    install_observability(app)
     return app
