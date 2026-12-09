@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5"
+    />
+    <title>学生档案</title>
+
+    <!-- MathJax v3：把 $$ 也当“行内”；仅渲染 .mathjax -->
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)'], ['$$', '$$'], ['\\[', '\\]']],
+          displayMath: [] // 禁用显示型
+        },
+        options: {
+          processHtmlClass: 'mathjax',
+          ignoreHtmlClass: 'tex2jax_ignore',
+          skipHtmlTags: ['script','noscript','style','textarea','pre','code']
+        },
+        chtml: { scale: 1, fontURL: '%BASE_URL%mathjax/fonts/woff-v2' },
+        startup: { typeset: false }
+      };
+    </script>
+    <style>
+      /* 强制任何显示型容器以内联方式显示，避免多余上下间距 */
+      mjx-container[display="true"] { display:inline !important; margin:0 !important; }
+      mjx-container mjx-math { white-space: normal; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

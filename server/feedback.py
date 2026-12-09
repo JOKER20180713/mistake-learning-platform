@@ -116,12 +116,20 @@ def generate_record(job,files,provider):
                 # Whole main question in one call keeps related subparts consistent.
                 context={'type':'text','text':'本次只批改以下题号，逐项返回，不增删题号：'+json.dumps(wanted,ensure_ascii=False)+'。图片其余题目只用于理解上下文。每项先给整理好的解法和最终答案，最后比较学生作答给出结论。'}
                 raw=progress['raw'].get(number)
+                def validated(raw):
+                    values=normalized_page(raw,index)
+                    mapping={canon(q['number']):q for q in values}
+                    if len(mapping)!=len(values) or set(mapping)!=set(wanted):raise ValueError('分批批改题号与原图清单不一致，请重试')
+                    return mapping
+                if raw is not None:
+                    try:validated(raw)
+                    except ValueError:
+                        # A malformed cached result must not poison every subsequent retry.
+                        del progress['raw'][number];save_checkpoint();raw=None
                 if raw is None:
                     raw=learning_model.completion(job['id'],system,[*user,context],streaming=True)
                     progress['raw'][number]=raw;save_checkpoint()
-                values=normalized_page(raw,index)
-                mapping={canon(q['number']):q for q in values}
-                if len(mapping)!=len(values) or set(mapping)!=set(wanted):raise ValueError('分批批改题号与原图清单不一致，请重试')
+                mapping=validated(raw)
                 for n in wanted:mapping[n]['number']=n;questions.append(mapping[n])
     if not questions:raise ValueError('没有可批改的作答照片，请补充清晰照片')
     if len(questions)>100:raise ValueError('题目过多，请按试卷分批上传')

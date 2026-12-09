@@ -1,0 +1,108 @@
+/* 页面背景与基础间距 */
+html, body, #app { height: 100%; }
+body { margin: 0; background: #f4f8fd; color:#10233f; font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif; }
+
+:root {
+  --primary:#176fe5;
+  --primary-strong:#0f5fcf;
+  --ink:#10233f;
+  --muted:#6f8096;
+  --line:#dce6f2;
+  --surface-soft:#f6f9fd;
+  --success:#11aa9c;
+  --warning:#e9a11b;
+  --radius-lg:18px;
+  --shadow:0 8px 28px rgba(31,75,124,.07);
+  --app-scrollbar-size: 10px;
+  --app-scrollbar-track: #eef2f7;
+  --app-scrollbar-thumb: #cbd5e1;
+  --app-scrollbar-thumb-hover: #94a3b8;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+.ant-layout{min-width:0}
+button,input,select,textarea{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
+@media(max-width:767.98px){:root{--app-scrollbar-size:4px}body{background:#f6f9fd}.ant-modal{max-width:calc(100vw - 20px)!important}.ant-modal-content{border-radius:18px!important}.ant-drawer-content{border-radius:0 18px 18px 0}.ant-card{border-color:var(--line)!important;border-radius:16px!important;box-shadow:0 5px 18px rgba(27,70,120,.05)}.ant-btn{min-height:40px;border-radius:10px}.ant-input,.ant-select-selector,.ant-input-affix-wrapper{border-radius:10px!important}}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-scrollbar-thumb) var(--app-scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: var(--app-scrollbar-size);
+  height: var(--app-scrollbar-size);
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--app-scrollbar-track);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--app-scrollbar-thumb);
+  border: 2px solid var(--app-scrollbar-track);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--app-scrollbar-thumb-hover);
+}
+
+/* 避免 iOS 横竖屏时文字自动放大导致布局错位 */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+ * 断点 768：与 src/composables/useBreakpoint768.ts、各页 @media 保持一致。
+ * 视口 ≤767.98px 为窄屏；设计参考约 390×844（iPhone 12/13/14 逻辑宽）。
+ */
+
+/* 统一内容容器宽度 */
+.page {
+  padding: 16px;
+}
+.page-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 顶部头部布局 */
+.header-wrap {
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header-title { font-size: 18px; font-weight: 600; }
+
+/* 头像信息 */
+.header-user { display: flex; align-items: center; gap: 12px; }
+.header-user .name { font-weight: 600; line-height: 20px; }
+.header-user .sub  { color:#999; font-size:12px; line-height:18px; }
+
+/* 页内工具条：Tabs + 右侧筛选 */
+.toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 12px;
+}
+.toolbar .filters { display: flex; gap: 12px; align-items: center; }
+
+@media (max-width: 767.98px) {
+  .page { padding: 12px; }
+  .page-inner { max-width: none; padding: 0 4px; }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .toolbar .filters {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  /* 卡片略收紧，增加可视内容区（约 390 宽） */
+  .ant-card .ant-card-body {
+    padding: 12px;
+  }
+}
