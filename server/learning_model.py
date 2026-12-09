@@ -11,7 +11,7 @@ SOURCE_CONFIG=Path('J:/BaiduNetdiskDownload/新建文件夹/school-platform/app/
 
 def configuration():
     cfg={}
-    if SOURCE_CONFIG.is_file():
+    if os.environ.get('ALLOW_LOCAL_MODEL_CONFIG','1')=='1' and SOURCE_CONFIG.is_file():
         spec=importlib.util.spec_from_file_location('school_vision_config',SOURCE_CONFIG)
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         cfg=module.get_vision_ocr_config()
