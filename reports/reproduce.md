@@ -22,4 +22,4 @@ python scripts/browser_acceptance.py
 
 若本机已有兼容 Chromium，可设置 `CHROMIUM_EXECUTABLE` 指向浏览器的实际可执行文件。回归里的 PDF 用例会真正启动 Chromium。
 
-手动演示使用 `python run_demo.py --data-dir .work/classroom --port 8095`，打开 `http://127.0.0.1:8095`。教师账号和随机密码在本机的 `.work/classroom/local-access.json`。视频录制使用无模型凭据的临时目录；复现同一路径时关闭终端中的模型服务配置。录屏依次展示登录、选学生、上传、识别内容确认、人工复核、知识图谱回看。压测另见 `reports/bench.md`。
+手动演示使用 `python run_demo.py --data-dir .work/classroom --port 8095`，打开 `http://127.0.0.1:8095`。教师、学生账号和各自的随机密码在本机的 `.work/classroom/local-access.json`。视频录制使用无模型凭据的临时目录；复现同一路径时关闭终端中的模型服务配置。录屏依次展示登录、选学生、上传、识别内容确认、人工复核、知识图谱回看。最后切换学生账号，进入自己的档案，在知识图谱中选择「整数加法」、展开第 1 题，点击「查看原图、AI评价与人工复核历史」，再打开「查看审核与订正历史」中的人工复核条目。压测另见 `reports/bench.md`。

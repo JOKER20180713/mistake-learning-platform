@@ -1,0 +1,13 @@
+{
+  "teacher_upload": true,
+  "offline_receipt": true,
+  "manual_review_saved": true,
+  "teacher_graph_row": "错误 · 已人工复核",
+  "student_graph_row": "错误 · 已人工复核",
+  "student_review_reason": "1+1=2，学生写为3。",
+  "student_opened_history": true,
+  "student_history_suggestion": "用两个实物重新数一遍。",
+  "cross_student_status": 404,
+  "anonymous_status": 401,
+  "javascript_errors": []
+}
