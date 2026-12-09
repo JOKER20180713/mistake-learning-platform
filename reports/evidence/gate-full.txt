@@ -1,0 +1,33 @@
+python -X utf8 scripts/check.py all
+PASS source syntax (36 Python files) and publish-scope credential patterns
++ C:\Users\joker\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -m pytest tests -q --tb=short -o faulthandler_timeout=60 --cov=server.feedback --cov=server.learning --cov=server.student_workspace --cov-report=term-missing:skip-covered --cov-report=json:reports/evidence/coverage.json --cov-fail-under=75
+........................................................................ [ 50%]
+......................................................................   [100%]
+============================== warnings summary ===============================
+<frozen importlib._bootstrap>:488
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.7-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+server\feedback.py              182      6    97%   33, 61, 97-100
+server\learning.py              401     37    91%   110-111, 115-129, 335-336, 360-361, 381-382, 384-385, 396, 418-428
+server\student_workspace.py     275     46    83%   28, 42, 49, 56, 68, 79, 105, 108-109, 113, 115, 119, 124-131, 137, 144, 208, 211, 213, 229, 258-260, 278, 281-282, 285, 296, 300-304, 308, 325, 329, 333-335, 339, 343-344
+-----------------------------------------------------------
+TOTAL                           858     89    90%
+Coverage JSON written to file reports/evidence/coverage.json
+Required test coverage of 75% reached. Total coverage: 89.63%
+142 passed, 5 warnings in 153.83s (0:02:33)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+PASS check all
