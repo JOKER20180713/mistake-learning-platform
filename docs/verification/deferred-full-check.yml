@@ -1,0 +1,85 @@
+name: project-check
+on:
+  pull_request:
+  push:
+    branches: [main, 'codex/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    needs: image
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install test dependencies
+        run: python -m pip install -r requirements.txt -r requirements-check.txt
+      - name: Build frontend from lockfile
+        run: |
+          npm ci --ignore-scripts
+          npm audit --audit-level=moderate
+          npm run build
+      - name: Prepare local formula assets
+        run: |
+          npm install --prefix .work/ci-assets --ignore-scripts mathjax-full@3.2.2
+          python scripts/setup_local_assets.py --source .work/ci-assets/node_modules/mathjax-full/es5
+          python scripts/setup_check_make.py
+      - name: Same local quality check
+        run: ./.work/tools/make.exe check
+      - name: Security counterexamples and dependency audit
+        run: ./.work/tools/make.exe check-security
+      - name: Synthetic three-interface performance threshold
+        run: python scripts/bench_matrix.py
+      - name: Browser functional evidence
+        run: python scripts/e2e_demo.py --ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: check-evidence
+          path: |
+            reports/evidence/coverage.json
+            reports/evidence/check-tests.xml
+            reports/evidence/security-tests.xml
+            reports/evidence/source-audit.json
+            reports/evidence/dependency-audit.json
+            reports/evidence/bench-after.json
+            reports/evidence/bench-matrix.json
+            reports/evidence/operations-alert.json
+            reports/evidence/restore-drill.json
+            reports/evidence/e2e-demo.json
+            reports/evidence/e2e-demo.png
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build immutable candidate
+        run: docker build --build-arg REVISION=${{ github.sha }} -t xinmiao:${{ github.sha }} .
+      - name: Startup smoke
+        run: |
+          docker run -d --name candidate -p 127.0.0.1:8080:8080 xinmiao:${{ github.sha }}
+          for n in $(seq 1 60); do if curl -f http://127.0.0.1:8080/health/ready; then break; fi; sleep 2; done
+          curl -f http://127.0.0.1:8080/health/live
+          curl -f http://127.0.0.1:8080/health/ready
+          docker inspect xinmiao:${{ github.sha }} > image-inspect.json
+          docker save xinmiao:${{ github.sha }} | gzip > image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-${{ github.sha }}
+          path: |
+            image.tar.gz
+            image-inspect.json
+  release-gate:
+    needs: [check, image]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - run: test '${{ needs.check.result }}' = success && test '${{ needs.image.result }}' = success
