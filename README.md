@@ -1,5 +1,10 @@
 # 错题诊断与个性化练习平台
 
+## 当前 GitHub 提交状态（2026-12-09）
+
+项目正按成员和功能拆分 PR 提交，自动 CI 当前只执行旧的 8 项并发、事务与权限检查（`check`）。该检查通过不等于完整门户、全部回归或容器构建通过。以下日期记录中的“只在本地”“尚未上传”描述当时状态，不能作为当前发布状态；最新以对应 PR 的文件、提交和 Actions 记录为准。完整门户工作流保留供手动验证。
+
+
 2026-12-09最新交付：[完整门户独立运行与Actions说明](docs/workflows/github-portal-verification.md)、[本轮部署验证](reports/deployment-readiness.md)。已独立验证学生/教师门户、PostgreSQL、照片入口和PDF；用户最终选择暂不发布，因此Actions配置只在本地，不能声称远端已通过。下方课程审查段为较早基线，最新核心回归175项、本轮部署相关回归27项分别见报告，不混算。
 
 2026-12-09课程规范审查：[逐项清单](docs/verification/course-10-11-audit.md)、[修复与实测结果](reports/course-audit-results.md)、[场景对应表](reports/traceability.md)、[六节报告草稿](report.md)。本地主项目152项回归通过，78项安全检查通过，声明依赖审计无已知漏洞；这些结论不覆盖整个迁移代码库或生产环境。当前工作树未发布，真实录屏/完整制品/全量门禁仍待完成。升级依赖只验证于隔离环境，现有运行服务尚未切换。
@@ -37,18 +42,19 @@
 
 ## 本地运行与验证
 
-Python 3.12，在本目录运行：
+Python 3.12、Node.js 22，在本目录运行。以下为核心演示启动步骤；拆分 PR 尚未全部合入时，需要先取得包含入口、前端源码和依赖清单的集成版本。它不导入 J 盘题库，也不包含真实学生资料：
 
 ```powershell
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
-.venv/Scripts/python scripts/setup_local_assets.py
-.venv/Scripts/python scripts/import_local_bank.py
-node scripts/build-review.mjs
-.venv/Scripts/python run_local.py
+npm ci
+.venv/Scripts/python scripts/setup_local_assets.py --source node_modules/mathjax-full/es5
+npm run build
+.venv/Scripts/python -m playwright install chromium
+.venv/Scripts/python run_portable.py
 ```
 
-打开 <http://127.0.0.1:8094/>。仅绑定 loopback，同源请求；生产部署尚未建设。服务只写入本项目忽略入库的 `data/local-auth/`，原学校平台不受影响。
+打开 <http://127.0.0.1:8080/>。默认仅绑定 loopback，演示数据写入本项目忽略入库的 `data/portable-demo/`。Linux/macOS 将上述 `.venv/Scripts/python` 换为 `.venv/bin/python`。完整门户另按部署文档启动，不与本节核心演示混同。
 
 | 身份 | 演示账号 | 演示密码 | 范围 |
 | --- | --- | --- | --- |
@@ -58,9 +64,9 @@ node scripts/build-review.mjs
 | 学生 | `student_a1`、`student_a2` | `StudentDemo123!` | 各自资料，不能互看 |
 | 学生 | `student_other`、`student_b1` | `StudentDemo123!` | 其他班、机构 B 的本人资料 |
 
-以上全为合成账号。学生A1测试整图识别与自评；教师A测试复核、选题与发布。注册/找回/账号管理暂不开放。题库现有36道文字完整数学题来自本机原题库；按知识点和关键词匹配，不冒称向量推荐。真实练习下载为PDF，首页旧TXT仍仅为权限演示附件。
+以上全为合成账号。学生A1测试整图识别与自评；教师A测试复核、选题与发布。注册/找回/账号管理暂不开放。原作者本地演示曾导入36道数学题，公开源码不随附这批题库；全新演示中的题库为空时需另行导入授权或合成题目。按知识点和关键词匹配，不冒称向量推荐。真实练习下载为PDF，首页旧TXT仍仅为权限演示附件。
 
-构建优先使用本目录node_modules，否则只读复用J盘题库管理端已有依赖；PDF依赖本机Chrome、Node与MathJax。百炼读取已授权的本机视觉配置或DASHSCOPE_API_KEY，不向前端传递密钥。记录模型调用与用量，不设置本地每日固定次数限制；单次超时与不自动重试保留，人工审核不依赖模型。
+构建使用 `npm ci` 安装的本目录 node_modules；PDF 依赖 Chromium、Node 与本地 MathJax。百炼读取已授权的本机视觉配置或DASHSCOPE_API_KEY，不向前端传递密钥。记录模型调用与用量，不设置本地每日固定次数限制；单次超时与不自动重试保留，人工审核不依赖模型。
 
 ```powershell
 python -X utf8 -m pytest tests/test_identity.py tests/test_learning.py -q
