@@ -1,0 +1,2 @@
+CREATE TABLE feedback_reports(id TEXT PRIMARY KEY, upload_id TEXT NOT NULL REFERENCES learning_uploads(id), job_id TEXT NOT NULL UNIQUE REFERENCES learning_jobs(id), state TEXT NOT NULL DEFAULT 'queued', content TEXT, pdf_name TEXT, error TEXT, created_by TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, finished_at TEXT, template_version TEXT NOT NULL DEFAULT 'photo-feedback-v1');
+CREATE INDEX feedback_upload ON feedback_reports(upload_id,created_at);
