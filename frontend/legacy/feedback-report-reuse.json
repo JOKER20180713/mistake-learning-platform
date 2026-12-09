@@ -1,0 +1,11 @@
+{
+  "source": "AI新苗学生档案/src/pages/AIStageReportPrint.vue",
+  "source_sha256": "83fb5eb6a4ea63257ace203b7d6634990aa393daab7f5d2fb1db430a5187b845",
+  "target": "web/feedback-print.css",
+  "mode": "original-print-styles-with-flow-pagination-overrides",
+  "renderer": "server.practice_pdf.render_html_pdf",
+  "adaptations": [
+    "quickcheck table and conditional corrections per approved v0.1",
+    "A4 18mm margins, natural pagination, safe local MathJax, page-number footer"
+  ]
+}
