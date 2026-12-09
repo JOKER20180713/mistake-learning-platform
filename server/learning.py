@@ -155,10 +155,6 @@ def create_upload():
     if context:signature['context']=context
     root=Path(current_app.config['PRIVATE_ROOT']);root.mkdir(parents=True,exist_ok=True)
     files=[]
-    for index,(kind,raw,mime) in enumerate(prepared):
-        fid=uid();name=fid+('.png' if mime=='image/png' else '.jpg')
-        (root/name).write_bytes(raw)
-        files.append((fid,kind,index,name,mime))
     saved=False
     def operation():
         nonlocal saved
@@ -167,6 +163,12 @@ def create_upload():
         for fid,kind,index,name,mime in files:get_db().execute('INSERT INTO learning_files VALUES(?,?,?,?,?,?)',(fid,upid,kind,index,name,mime))
         saved=True;return {'id':upid}
     try:
+        for index,(kind,raw,mime) in enumerate(prepared):
+            fid=uid();name=fid+('.png' if mime=='image/png' else '.jpg')
+            # Register the path before writing: even a partial failed write must
+            # be removed along with earlier files from this same request.
+            files.append((fid,kind,index,name,mime))
+            (root/name).write_bytes(raw)
         response=mutate(signature,operation,201)
     except Exception:
         saved=False;raise
