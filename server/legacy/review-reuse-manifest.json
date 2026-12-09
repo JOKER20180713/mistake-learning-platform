@@ -1,0 +1,140 @@
+[
+  {
+    "source": "题库管理端V1/src/styles.css",
+    "target": "frontend/legacy/review.css",
+    "mode": "byte-copy",
+    "sha256": "94836ad366293e3178588f144e184a8a181a7eb9162b00a4b3ac05ee3dae2f2e"
+  },
+  {
+    "source": "题库管理端V1/src/components/Icons.jsx",
+    "target": "frontend/legacy/Icons.jsx",
+    "mode": "byte-copy",
+    "sha256": "270e566692647529e0eb788ccddb39ceec4b44bbd652d14a3db713f0a25285ca"
+  },
+  {
+    "source": "题库管理端V1/src/features/review/reference/QuestionPreview.jsx",
+    "target": "frontend/legacy/reference/QuestionPreview.jsx",
+    "mode": "byte-copy",
+    "sha256": "d6fb05cfc09fa626b461b7b5441cfd1a22a6dfa75b7eab4ad03a5c2d4c7046f0"
+  },
+  {
+    "source": "题库管理端V1/src/features/review/reference/latexPairs.js",
+    "target": "frontend/legacy/reference/latexPairs.js",
+    "mode": "byte-copy",
+    "sha256": "7e31b8187a3fe1f2ba9f935fb2dd26e7619121e626764fa42b1b049d00fe208a"
+  },
+  {
+    "source": "题库管理端V1/src/features/review/reference/mathjax.js",
+    "target": "frontend/legacy/reference/mathjax.js",
+    "mode": "byte-copy",
+    "sha256": "6b4fadaac0893f1f5d4fd0462e71e2fdba349ced81942412faf34e56f297ec80"
+  },
+  {
+    "source": "question-block-shared/image-policy.js",
+    "target": "frontend/shared/image-policy.js",
+    "mode": "byte-copy",
+    "sha256": "9f168b29b8fa09463b0bb00015a3024511d20c662406adca04366713cd2defea"
+  },
+  {
+    "source": "question-block-shared/question-preview-renderer.js",
+    "target": "frontend/shared/question-preview-renderer.js",
+    "mode": "byte-copy",
+    "sha256": "b4e41a9bbc9f3dfb41585a3266ac4295327cb10efe7801fbd4bd9b8f8abcd099"
+  },
+  {
+    "source": "question-block-shared/practice-book-pdf.mjs",
+    "target": "frontend/shared/practice-book-pdf.mjs",
+    "mode": "byte-copy",
+    "sha256": "cf5b04b0543d9a94d1dc8ea63eeb2836f3206f700864903c4e7149bcd114e132"
+  },
+  {
+    "source": "题库管理端V1/src/features/review/ReviewWorkspace.jsx",
+    "target": "frontend/legacy/ReviewParts.jsx",
+    "function": "questionValue",
+    "sha256": "dd122be3713c0b020c6425039c5ab021279053c9040632987d5fc1099bb7e8cc"
+  },
+  {
+    "source": "题库管理端V1/src/features/review/ReviewWorkspace.jsx",
+    "target": "frontend/legacy/ReviewParts.jsx",
+    "function": "optionValue",
+    "sha256": "fc4dd6f45e81c3f366fa0c3ce784601a18c5dbcb318c77ac6802b7f2fa296c95"
+  },
+  {
+    "source": "题库管理端V1/src/features/review/ReviewWorkspace.jsx",
+    "target": "frontend/legacy/ReviewParts.jsx",
+    "function": "sourceDetails",
+    "sha256": "cf4e128df5b58bf09c78b046adafe20c45aa3ee6c916e76ac1b3e06cb899a84e"
+  },
+  {
+    "source": "题库管理端V1/src/features/review/ReviewWorkspace.jsx",
+    "target": "frontend/legacy/ReviewParts.jsx",
+    "function": "SourcePreview",
+    "sha256": "8b1343782bebd4243023eda16973995d5774532c0431be7bc35526b39c52c9ee"
+  },
+  {
+    "source": "题库管理端V1/src/features/review/ReviewWorkspace.jsx",
+    "target": "frontend/legacy/ReviewParts.jsx",
+    "function": "structuredMarkup",
+    "sha256": "2f142e823f02f2f97915bfde266fc40d505c83a8f9cc543ea82905f7f6b44728"
+  },
+  {
+    "source": "题库管理端V1/src/features/review/ReviewWorkspace.jsx",
+    "target": "frontend/legacy/ReviewParts.jsx",
+    "function": "editableLineBreaks",
+    "sha256": "d189c827e8f43061ccaa3a9223171714c0a63442f517d7cfb802a1501b132d2d"
+  },
+  {
+    "source": "题库管理端V1/src/features/review/ReviewWorkspace.jsx",
+    "target": "frontend/legacy/ReviewParts.jsx",
+    "function": "renderedLineBreaks",
+    "sha256": "e40ec3d2b4fc66b1d03610fc467796fecc689047820557eb06d709236e47e6d6"
+  },
+  {
+    "source": "题库管理端V1/src/features/review/ReviewWorkspace.jsx",
+    "target": "frontend/legacy/ReviewParts.jsx",
+    "function": "editableQuestionContent",
+    "sha256": "05ce31273b4ece7ba7b58741f1b2b5990e804889a52fcb39641d2ea39578b3dc"
+  },
+  {
+    "source": "题库管理端V1/src/features/review/ReviewWorkspace.jsx",
+    "target": "frontend/legacy/ReviewParts.jsx",
+    "function": "QuestionContentEditor",
+    "sha256": "d705f73c5255bcacbb890dc244d6d8854ce3db4e711a0a3307f1ec2fc392b02b"
+  },
+  {
+    "source": "school-platform/app/services/ocr/qwen_latex_from_image.py",
+    "target": "server/legacy/vision.py",
+    "function": "image_bytes_to_data_url",
+    "sha256": "44bb48cab13e13ebefc6fedcf22de9169e359063c025034a06fe7a27b08c8e99"
+  },
+  {
+    "source": "school-platform/app/services/ocr/qwen_latex_from_image.py",
+    "target": "server/legacy/vision.py",
+    "function": "_robust_json_extract",
+    "sha256": "57271455f9fd5d7f397576f253d5f532ad71bca23ef924a6a9690bcb099dd711"
+  },
+  {
+    "source": "school-platform/app/algorithms/recommendation.py",
+    "target": "server/legacy/selection.py",
+    "function": "_question_id",
+    "sha256": "a1c105c5d52a286508e3e20b73c8c02c10ff722e031481ec0f7c94b6ece29e8d"
+  },
+  {
+    "source": "school-platform/app/algorithms/recommendation.py",
+    "target": "server/legacy/selection.py",
+    "function": "_question_tags",
+    "sha256": "8b1039b8bbb759feb3bab1c1565ef853fb8c79484b1da0d0a283ae468da80c94"
+  },
+  {
+    "source": "school-platform/app/algorithms/recommendation.py",
+    "target": "server/legacy/selection.py",
+    "function": "_take_unique",
+    "sha256": "97d53ca3ac18045d3fceb3bb2d8b5eb45217e48715c4de4d0ca4156d7edd471b"
+  },
+  {
+    "source": "school-platform/app/algorithms/recommendation.py",
+    "target": "server/legacy/selection.py",
+    "function": "_module_candidate_similarity",
+    "sha256": "116a79de648487dd3388956443159a0292e567b74d83fd65a6bf50b459536483"
+  }
+]
