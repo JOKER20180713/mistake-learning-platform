@@ -1,21 +1,139 @@
 name: project-check
 on:
   pull_request:
-  push:
-    branches: [main, 'codex/**']
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: course-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONUTF8: '1'
 jobs:
-  check:
-    name: check
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+  core:
+    runs-on: windows-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Exclude committed historical evidence
+        run: python scripts/ci_evidence.py --prepare
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements-gate.txt
-      - name: Run reproducible concurrency, transaction and authorization checks
-        run: make check
+      - name: Install verified SQLite with WAL reset fix
+        run: python scripts/setup_ci_sqlite.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install declared dependencies and browser
+        run: |
+          python -m pip install -r requirements.txt -r requirements-check.txt -r requirements-portal.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m playwright install chromium
+      - name: Build core UI and formula assets
+        run: |
+          npm ci --ignore-scripts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm audit --audit-level=moderate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/setup_local_assets.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/setup_check_make.py
+      - name: Full make check with coverage threshold
+        run: ./.work/tools/make.exe check
+      - name: Security negative tests and Python dependency audit
+        run: ./.work/tools/make.exe check-security
+      - name: Audit portal Python dependencies
+        run: python -m pip_audit -r requirements-portal.txt -r requirements-check.txt --progress-spinner off --format json --output reports/evidence/portal-dependency-audit.json
+      - name: Real Chromium business flow
+        run: python scripts/e2e_demo.py --ci
+      - name: Record exact runner and revision
+        if: always()
+        run: python scripts/ci_evidence.py core
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-evidence-${{ github.run_attempt }}
+          path: reports/evidence/
+          retention-days: 90
+  portals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - portal: student
+            directory: student-reference/AI新苗学生档案
+          - portal: teacher
+            directory: student-reference/学校端教师端V1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exclude committed historical evidence
+        run: python scripts/ci_evidence.py --prepare
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        working-directory: ${{ matrix.directory }}
+        run: npm ci --ignore-scripts
+      - name: Dependency audit
+        working-directory: ${{ matrix.directory }}
+        run: npm audit --json > audit.json
+      - name: Build portal
+        working-directory: ${{ matrix.directory }}
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.portal }}-evidence-${{ github.run_attempt }}
+          path: |
+            ${{ matrix.directory }}/audit.json
+          retention-days: 90
+  performance:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exclude committed historical evidence
+        run: python scripts/ci_evidence.py --prepare
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install verified SQLite with WAL reset fix
+        run: python scripts/setup_ci_sqlite.py
+      - run: python -m pip install -r requirements.txt
+      - name: Three real HTTP operations at 1, 20 and 80 concurrency
+        run: python scripts/bench_matrix.py
+      - name: Record exact runner and revision
+        if: always()
+        run: python scripts/ci_evidence.py performance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-evidence-${{ github.run_attempt }}
+          path: reports/evidence/
+          retention-days: 90
+  portal-runtime:
+    uses: ./.github/workflows/portal-runtime.yml
+  check:
+    name: check
+    if: always()
+    needs: [core, portals, performance, portal-runtime]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail closed unless every course check succeeded
+        env:
+          CORE: ${{ needs.core.result }}
+          PORTALS: ${{ needs.portals.result }}
+          PERFORMANCE: ${{ needs.performance.result }}
+          RUNTIME: ${{ needs.portal-runtime.result }}
+        run: |
+          printf 'core=%s portals=%s performance=%s\n' "$CORE" "$PORTALS" "$PERFORMANCE" | tee -a "$GITHUB_STEP_SUMMARY"
+          printf 'portal-runtime=%s\n' "$RUNTIME" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$RUNTIME" = success
+          test "$CORE" = success
+          test "$PORTALS" = success
+          test "$PERFORMANCE" = success

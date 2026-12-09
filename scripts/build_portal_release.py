@@ -1,5 +1,5 @@
 """Allowlisted complete runtime: both portals, photo worker and DB bootstrap assets."""
-import hashlib,json,zipfile,re
+import hashlib,json,zipfile,re,os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -23,7 +23,7 @@ def build():
     target=ROOT/'dist'/('xinmiao-portal-'+digest[:12]+'.zip');target.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
         for p in sorted(paths):z.write(p,p.relative_to(ROOT).as_posix())
-        z.writestr('release.json',json.dumps({'files':manifest,'source_state':'local candidate','scope':'student + teacher + PostgreSQL bootstrap + integrated photo worker; synthetic data only'},indent=2))
+        z.writestr('release.json',json.dumps({'files':manifest,'source_revision':os.environ.get('GITHUB_SHA','local candidate'),'scope':'student + teacher + PostgreSQL bootstrap + integrated photo worker; synthetic data only'},indent=2))
     evidence={'artifact':target.name,'bytes':target.stat().st_size,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'files':len(paths)}
     (ROOT/'reports/evidence/portal-artifact.json').write_text(json.dumps(evidence,indent=2),encoding='utf8')
     print(json.dumps(evidence));return target
