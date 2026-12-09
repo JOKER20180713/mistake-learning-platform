@@ -1,6 +1,7 @@
 name: Full portal startup and verification
 on:
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -18,8 +19,6 @@ jobs:
         options: --health-cmd "pg_isready -U portal_ci -d portal_ci" --health-interval 5s --health-timeout 3s --health-retries 20
     env:
       DATABASE_URL: postgresql://portal_ci:synthetic_ci_only@127.0.0.1:5432/portal_ci
-      PORTAL_DATA_DIR: ${{ runner.temp }}/portal-data
-      PHOTO_DATA_DIR: ${{ runner.temp }}/photo-data
       PORT: '8080'
       PDF_ASSET_ORIGIN: http://127.0.0.1:8080
       PYTHONUNBUFFERED: '1'
@@ -34,6 +33,9 @@ jobs:
       - name: Generate ephemeral synthetic credentials
         shell: bash
         run: |
+          python scripts/ci_evidence.py --prepare
+          echo "PORTAL_DATA_DIR=$RUNNER_TEMP/portal-data" >> "$GITHUB_ENV"
+          echo "PHOTO_DATA_DIR=$RUNNER_TEMP/photo-data" >> "$GITHUB_ENV"
           secret=$(openssl rand -hex 32)
           demo=$(openssl rand -hex 16)
           echo "::add-mask::$secret"

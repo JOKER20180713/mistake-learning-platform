@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Exclude committed historical evidence
+        run: python scripts/ci_evidence.py --prepare
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -67,6 +69,8 @@ jobs:
             directory: student-reference/学校端教师端V1
     steps:
       - uses: actions/checkout@v4
+      - name: Exclude committed historical evidence
+        run: python scripts/ci_evidence.py --prepare
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -91,6 +95,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Exclude committed historical evidence
+        run: python scripts/ci_evidence.py --prepare
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -106,10 +112,12 @@ jobs:
           name: performance-evidence-${{ github.run_attempt }}
           path: reports/evidence/
           retention-days: 90
+  portal-runtime:
+    uses: ./.github/workflows/portal-runtime.yml
   check:
     name: check
     if: always()
-    needs: [core, portals, performance]
+    needs: [core, portals, performance, portal-runtime]
     runs-on: ubuntu-latest
     steps:
       - name: Fail closed unless every course check succeeded
@@ -117,8 +125,11 @@ jobs:
           CORE: ${{ needs.core.result }}
           PORTALS: ${{ needs.portals.result }}
           PERFORMANCE: ${{ needs.performance.result }}
+          RUNTIME: ${{ needs.portal-runtime.result }}
         run: |
           printf 'core=%s portals=%s performance=%s\n' "$CORE" "$PORTALS" "$PERFORMANCE" | tee -a "$GITHUB_STEP_SUMMARY"
+          printf 'portal-runtime=%s\n' "$RUNTIME" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$RUNTIME" = success
           test "$CORE" = success
           test "$PORTALS" = success
           test "$PERFORMANCE" = success

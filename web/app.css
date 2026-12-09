@@ -1,0 +1,24 @@
+/* Small integration overrides; the original teacher UI stylesheet is retained byte-for-byte. */
+.demo-note {color:#d6e5ff;line-height:1.7;margin:24px 16px;font-size:13px;}
+.muted {color:#667085;font-size:14px;}
+.identity-grid {margin-bottom:24px;}
+.identity-grid .panel > p,.identity-grid .student-choices,.identity-grid .identity-details {margin-left:20px;margin-right:20px;}
+.identity-grid .panel {padding-bottom:20px;}
+.material-panel {margin:0 28px 28px;padding:0 20px 20px;}
+.student-choices {display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.identity-details {display:grid;grid-template-columns:70px 1fr;gap:12px;margin:16px 0 0;}
+.identity-details dt {color:#667085;}.identity-details dd {margin:0;}
+.search-row {display:flex;gap:12px;align-items:center;margin:20px 0;}
+.search-row input {flex:1;min-width:0;}
+.material-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.resource-card {display:flex;gap:18px;align-items:flex-start;border:1px solid #e4e7ec;border-radius:14px;padding:20px;min-width:0;}
+.resource-card img {width:70px;height:70px;object-fit:contain;border-radius:12px;}
+.resource-card h3 {margin:0 0 12px;}.resource-card p {line-height:1.8;color:#667085;overflow-wrap:anywhere;}
+.resource-card .btn {display:inline-block;text-decoration:none;}
+.auth-linkline {overflow-wrap:anywhere;line-height:1.8;}
+.login-panel input {width:100%;box-sizing:border-box;}
+.login-panel input[type=checkbox] {width:16px;}
+.auth-brand-lockup h1 span {white-space:nowrap;}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #1769e8;outline-offset:3px;}
+@media(max-width:900px){.material-grid{grid-template-columns:1fr;}.identity-grid{grid-template-columns:1fr;}.topbar{flex-wrap:wrap;gap:16px;}}
+@media(max-width:600px){.login-shell{display:block;min-height:100vh;padding:24px 16px;}.auth-hero{margin-bottom:24px;}.auth-hero h1{font-size:30px;}.login-panel{padding:24px;}.auth-brand-logo{width:70px;height:70px;}.auth-brand-lockup{gap:16px;}.app-shell{display:block;}.sidebar{position:static;width:auto;height:auto;min-height:0;padding:16px;}.sidebar-brand>div:last-child{display:block;}.sidebar nav,.demo-note{display:none;}.main{padding:20px 14px;min-width:0;}.topbar h1{font-size:24px;}.top-actions{flex-wrap:wrap;}.search-row{flex-wrap:wrap;}.search-row label{width:100%;}.resource-card{padding:16px;gap:12px;}.resource-card img{width:44px;height:44px;}.panel{padding:18px;}.material-panel{margin:0 0 20px;padding:0 16px 16px;}.identity-grid{margin-left:0;margin-right:0;}.identity-grid .panel>p,.identity-grid .student-choices,.identity-grid .identity-details{margin-left:0;margin-right:0;}}

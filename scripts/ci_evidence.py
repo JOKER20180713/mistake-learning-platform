@@ -2,7 +2,16 @@
 import json,os,sys,platform,xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime,timezone
-out=Path('reports/evidence');out.mkdir(parents=True,exist_ok=True)
+out=Path(__file__).resolve().parents[1]/'reports/evidence'
+if sys.argv[1]=='--prepare':
+ import shutil
+ assert os.environ.get('GITHUB_ACTIONS')=='true', 'Only clean ephemeral GitHub runner evidence'
+ assert out.resolve().parent==Path(__file__).resolve().parents[1]/'reports'
+ if out.exists():shutil.rmtree(out)
+ out.mkdir(parents=True)
+ print('Fresh run evidence directory initialized; committed historical artifacts excluded')
+ raise SystemExit(0)
+out.mkdir(parents=True,exist_ok=True)
 data={'job':sys.argv[1],'generated_utc':datetime.now(timezone.utc).isoformat(),'python':sys.version,'platform':platform.platform(),'cpu_count':os.cpu_count(),'run_id':os.environ.get('GITHUB_RUN_ID'),'run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT'),'tested_sha':os.environ.get('GITHUB_SHA'),'ref':os.environ.get('GITHUB_REF'),'repository':os.environ.get('GITHUB_REPOSITORY'),'results':{}}
 for name in ['check-tests.xml','security-tests.xml']:
  p=out/name
