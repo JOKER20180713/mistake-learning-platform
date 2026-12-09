@@ -1,5 +1,5 @@
 """Real HTTP verification of a running standalone portal; synthetic accounts only."""
-import argparse, json, os, sys, http.cookiejar, urllib.request, urllib.error
+import argparse, json, os, sys, re, http.cookiejar, urllib.request, urllib.error
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
@@ -36,7 +36,31 @@ def verify(base, password):
     from server.practice_pdf import render_pdf
     pdf=render_pdf('独立门户验收',[{'stem':'求 $1+1$ 的值。','version':1}],practice_id='CI-PORTAL')
     assert pdf.startswith(b'%PDF');checks.append('real_pdf')
-    result={'passed':True,'checks':checks,'scope':'full student/teacher portal boot + PostgreSQL + integrated photo identity + real PDF; synthetic data, no live model call'}
+    from playwright.sync_api import sync_playwright
+    out=Path('reports/evidence');out.mkdir(parents=True,exist_ok=True)
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(headless=True)
+        for role,user in [('student','student_1'),('teacher','teacher_demo')]:
+            ctx=browser.new_context(viewport={'width':1440,'height':900})
+            page=ctx.new_page();page.set_default_timeout(30000)
+            page.goto(base+'/'+role+'/')
+            account=page.get_by_placeholder('请输入账号',exact=True) if role=='student' else page.locator('input[name=username]')
+            account.fill(user)
+            page.get_by_placeholder('请输入密码',exact=True).fill(password)
+            page.locator('button[type=submit]').click()
+            logout=page.locator('.logout-btn') if role=='student' else page.locator('#logoutBtn')
+            logout.wait_for(state='visible')
+            page.reload();logout.wait_for(state='visible')
+            page.screenshot(path=str(out/(role+'-login.png')))
+            checks.append(role+'_browser_login_and_refresh')
+            logout.click();account.wait_for(state='visible')
+            page.reload();account.wait_for(state='visible')
+            assert logout.count()==0 or not logout.is_visible()
+            page.screenshot(path=str(out/(role+'-logout.png')))
+            checks.append(role+'_browser_logout_and_refresh')
+            ctx.close()
+        browser.close()
+    result={'passed':True,'checks':checks,'scope':'full student/teacher portal boot + PostgreSQL + integrated photo identity + real PDF + browser login/refresh/logout; synthetic data, no live model call'}
     out=Path('reports/evidence');out.mkdir(parents=True,exist_ok=True)
     (out/'portal-standalone.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
     print(json.dumps(result,ensure_ascii=False))

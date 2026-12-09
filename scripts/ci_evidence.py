@@ -1,5 +1,5 @@
 """Record provenance and concise machine-readable outcomes; never synthesizes passes."""
-import json,os,sys,platform,xml.etree.ElementTree as ET
+import json,os,sys,platform,sqlite3,xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime,timezone
 out=Path(__file__).resolve().parents[1]/'reports/evidence'
@@ -12,7 +12,7 @@ if sys.argv[1]=='--prepare':
  print('Fresh run evidence directory initialized; committed historical artifacts excluded')
  raise SystemExit(0)
 out.mkdir(parents=True,exist_ok=True)
-data={'job':sys.argv[1],'generated_utc':datetime.now(timezone.utc).isoformat(),'python':sys.version,'platform':platform.platform(),'cpu_count':os.cpu_count(),'run_id':os.environ.get('GITHUB_RUN_ID'),'run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT'),'tested_sha':os.environ.get('GITHUB_SHA'),'ref':os.environ.get('GITHUB_REF'),'repository':os.environ.get('GITHUB_REPOSITORY'),'results':{}}
+data={'job':sys.argv[1],'generated_utc':datetime.now(timezone.utc).isoformat(),'python':sys.version,'sqlite':sqlite3.sqlite_version,'platform':platform.platform(),'cpu_count':os.cpu_count(),'run_id':os.environ.get('GITHUB_RUN_ID'),'run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT'),'tested_sha':os.environ.get('GITHUB_SHA'),'ref':os.environ.get('GITHUB_REF'),'repository':os.environ.get('GITHUB_REPOSITORY'),'results':{}}
 for name in ['check-tests.xml','security-tests.xml']:
  p=out/name
  if p.exists():data['results'][name]=[x.attrib for x in ET.parse(p).getroot().iter('testsuite')]

@@ -51,9 +51,13 @@ CREATE TABLE IF NOT EXISTS demo_materials(
 def initialize():
     from .legacy.auth import make_password_hash
     db = get_db()
-    mode = db.execute('PRAGMA journal_mode=WAL').fetchone()[0]
-    if mode.lower() != 'wal':
-        raise RuntimeError('The local database must support WAL journaling')
+    version = sqlite3.sqlite_version_info
+    wal_safe = version >= (3, 51, 3) or (version[:2] == (3, 50) and version[2] >= 7) or (version[:2] == (3, 44) and version[2] >= 6)
+    # Older SQLite releases have a WAL-reset race; keep rollback journaling there.
+    requested = 'WAL' if wal_safe else 'DELETE'
+    mode = db.execute('PRAGMA journal_mode=' + requested).fetchone()[0]
+    if mode.upper() != requested:
+        raise RuntimeError('The local database does not support the required journal mode')
     db.executescript(SCHEMA)
     db.executescript((Path(__file__).parent / 'legacy/identity.sql').read_text(encoding='utf-8'))
     if db.execute('SELECT 1 FROM school_org_schools LIMIT 1').fetchone():
@@ -85,4 +89,3 @@ def initialize():
         (root / file_name).write_text(title + '\n\n' + body, encoding='utf-8-sig')
         db.execute('INSERT INTO demo_materials VALUES(?,?,?,?,?,?)', (sid,sid,title,body,image_name,file_name))
     db.commit()
-

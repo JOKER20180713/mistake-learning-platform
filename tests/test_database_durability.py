@@ -9,7 +9,9 @@ def test_wal_keeps_full_sync_and_committed_rows_across_connections(tmp_path):
     try:
         with app.app_context():
             db = get_db()
-            assert db.execute('PRAGMA journal_mode').fetchone()[0] == 'wal'
+            version = sqlite3.sqlite_version_info
+            safe = version >= (3,51,3) or (version[:2] == (3,50) and version[2]>=7) or (version[:2] == (3,44) and version[2]>=6)
+            assert db.execute('PRAGMA journal_mode').fetchone()[0] == ('wal' if safe else 'delete')
             assert db.execute('PRAGMA synchronous').fetchone()[0] == 2
             db.execute('CREATE TABLE durability_probe (value INTEGER)')
             db.execute('INSERT INTO durability_probe VALUES (1)')
@@ -20,4 +22,3 @@ def test_wal_keeps_full_sync_and_committed_rows_across_connections(tmp_path):
                 assert separate.execute('SELECT value FROM durability_probe').fetchall() == [(1,)]
     finally:
         app.extensions['monitor'].close()
-
