@@ -1,0 +1,14 @@
+**
+!package.json
+!package-lock.json
+!requirements.txt
+!Dockerfile
+!run_portable.py
+!frontend/**
+!server/**
+!scripts/**
+!web/**
+**/__pycache__/**
+**/*.pyc
+web/mathjax/**
+web/*.js.map
