@@ -1,6 +1,7 @@
 """Local student workspace, reusing the established review API and private storage."""
 import hashlib
 import json
+import os
 import secrets
 import sqlite3
 import time
@@ -204,7 +205,8 @@ def create_app(data_dir=None, testing=False, portal_resolver=None):
     @app.before_request
     def protect():
         g.request_id = uuid.uuid4().hex
-        if request.host.split(':')[0] not in {'127.0.0.1', 'localhost'}:
+        allowed_hosts = {'127.0.0.1', 'localhost'} | {h.strip() for h in os.environ.get('APP_ALLOWED_HOSTS', '').split(',') if h.strip()}
+        if request.host.split(':')[0] not in allowed_hosts:
             return denied(403)
         if request.method not in {'GET', 'HEAD', 'OPTIONS'}:
             if request.headers.get('Origin') != request.host_url.rstrip('/') or request.headers.get('Sec-Fetch-Site') == 'cross-site':
@@ -257,7 +259,7 @@ def create_app(data_dir=None, testing=False, portal_resolver=None):
     def http_error(error):
         if portal_resolver and error.code in {409, 503}:
             return reply(status=error.code, code='PHOTO_WORKSPACE_UNAVAILABLE', message=error.description)
-        return denied(error.code) if error.code in {401,403,404,422} else reply(status=error.code, code='REQUEST_FAILED', message='请求无法处理')
+        return denied(error.code) if error.code in {401,403,404,400} else reply(status=error.code, code='REQUEST_FAILED', message='请求无法处理')
 
     @app.errorhandler(Exception)
     def unexpected(error):
@@ -340,7 +342,8 @@ def create_app(data_dir=None, testing=False, portal_resolver=None):
 
     @app.get('/health/ready')
     def ready():
-        get_db().execute('SELECT 1 FROM workspace_accounts LIMIT 1')
+        try:get_db().execute('SELECT 1 FROM workspace_accounts LIMIT 1')
+        except Exception:return reply({'status':'unavailable'},503,'DEPENDENCY_UNAVAILABLE','数据库暂不可用')
         return reply({'status': 'ready'})
 
     from .learning import register_learning
@@ -349,4 +352,6 @@ def create_app(data_dir=None, testing=False, portal_resolver=None):
     register_learning(app)
     register_graph(app)
     register_feedback(app)
+    from .observability import install as install_observability
+    install_observability(app)
     return app

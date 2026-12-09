@@ -18,11 +18,18 @@ CREATE TABLE IF NOT EXISTS learning_assignments(practice_id TEXT REFERENCES lear
 CREATE TABLE IF NOT EXISTS learning_answers(practice_id TEXT NOT NULL, student_id INTEGER NOT NULL, item_id TEXT NOT NULL, round INTEGER NOT NULL DEFAULT 1, revision INTEGER NOT NULL DEFAULT 1, answer TEXT NOT NULL, result TEXT NOT NULL, source TEXT NOT NULL, reason TEXT NOT NULL, history TEXT NOT NULL, PRIMARY KEY(practice_id,student_id,item_id,round));
 CREATE INDEX IF NOT EXISTS learning_upload_student ON learning_uploads(student_id);
 CREATE INDEX IF NOT EXISTS learning_items_upload ON learning_items(upload_id,ordinal);
+CREATE INDEX IF NOT EXISTS learning_files_upload_order ON learning_files(upload_id,ordinal);
+CREATE INDEX IF NOT EXISTS learning_history_item_order ON learning_history(item_id,id DESC);
+CREATE INDEX IF NOT EXISTS learning_jobs_upload_order ON learning_jobs(upload_id,created_at DESC,id DESC);
+CREATE INDEX IF NOT EXISTS learning_jobs_queue_order ON learning_jobs(state,created_at,id);
 INSERT OR IGNORE INTO learning_migrations(version) VALUES(1);
+INSERT OR IGNORE INTO learning_migrations(version) VALUES(2);
 '''
 
 def initialize_learning():
     get_db().executescript(SCHEMA)
+    from .practice_lifecycle import SCHEMA as PRACTICE_SCHEMA
+    get_db().executescript(PRACTICE_SCHEMA)
 
 def uid():
     return uuid.uuid4().hex
