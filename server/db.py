@@ -9,6 +9,8 @@ def get_db():
         g.db = sqlite3.connect(current_app.config['DATABASE'], timeout=10)
         g.db.row_factory = sqlite3.Row
         g.db.execute('PRAGMA foreign_keys=ON')
+        # Keep durable commits; WAL removes rollback-journal creation/sync overhead.
+        g.db.execute('PRAGMA synchronous=FULL')
     return g.db
 
 
@@ -49,6 +51,9 @@ CREATE TABLE IF NOT EXISTS demo_materials(
 def initialize():
     from .legacy.auth import make_password_hash
     db = get_db()
+    mode = db.execute('PRAGMA journal_mode=WAL').fetchone()[0]
+    if mode.lower() != 'wal':
+        raise RuntimeError('The local database must support WAL journaling')
     db.executescript(SCHEMA)
     db.executescript((Path(__file__).parent / 'legacy/identity.sql').read_text(encoding='utf-8'))
     if db.execute('SELECT 1 FROM school_org_schools LIMIT 1').fetchone():
@@ -80,3 +85,4 @@ def initialize():
         (root / file_name).write_text(title + '\n\n' + body, encoding='utf-8-sig')
         db.execute('INSERT INTO demo_materials VALUES(?,?,?,?,?,?)', (sid,sid,title,body,image_name,file_name))
     db.commit()
+
